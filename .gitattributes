@@ -1,8 +1,4 @@
-
-# Normalize line endings for text files
-* text=auto
-
-# Always use UTF-8 for text files
+# makes line endings the same on Windows, Mac and Linux.
 *.md text eol=lf
 *.txt text eol=lf
 *.py text eol=lf
@@ -15,16 +11,3 @@
 *.yml text eol=lf
 *.yaml text eol=lf
 *.toml text eol=lf
-
-# Keep binary files unchanged
-*.pdf binary
-*.db binary
-*.sqlite binary
-*.sqlite3 binary
-*.png binary
-*.jpg binary
-*.jpeg binary
-*.gif binary
-*.ico binary
-*.woff binary
-*.woff2 binary

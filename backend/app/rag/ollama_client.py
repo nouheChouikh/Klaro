@@ -2,6 +2,7 @@ import ollama
 
 EMBEDDING_MODEL = "bge-m3"
 TEXTS_PER_CALL = 32
+ANSWER_MODEL = "llama3.2:3b"
 
 
 def embed_texts(texts):
@@ -18,3 +19,9 @@ def embed_texts(texts):
         response = ollama.embed(model=EMBEDDING_MODEL, input=texts[start:end])
         embeddings.extend(response["embeddings"])
     return embeddings
+
+
+def generate_answer(prompt):
+    """Send the prompt to the model and return its answer."""
+    response = ollama.generate(model=ANSWER_MODEL, prompt=prompt)
+    return response["response"]

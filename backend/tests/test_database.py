@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 from app.database.connection import open_connection
-from app.database.document_queries import save_document
+from app.database.document_queries import load_chunks, save_document
 from app.database.tables import create_tables
 
 
@@ -84,3 +84,22 @@ def test_nothing_is_saved_if_an_embedding_is_missing():
     saved_chunks = connection.execute("SELECT * FROM chunks").fetchall()
     assert documents == []
     assert saved_chunks == []
+
+
+def test_only_the_chunks_of_the_selected_document_are_loaded():
+    # Prepare: two documents with one chunk each
+    connection = open_connection(":memory:")
+    create_tables(connection)
+    cloud_chunks = [{"page_number": 2, "text": "cloud text"}]
+    machine_learning_chunks = [{"page_number": 7, "text": "machine learning text"}]
+    cloud_doc_id = save_document(connection, "cloud.pdf", cloud_chunks, [[0.5, 0.25]])
+    save_document(connection, "machine_learning.pdf", machine_learning_chunks, [[1.0, -2.0]])
+
+    # Code to test: load the chunks of cloud.pdf
+    chunks = load_chunks(connection, cloud_doc_id)
+
+    # Check: only the cloud chunk is loaded, with its page and its embedding
+    assert len(chunks) == 1
+    assert chunks[0]["text"] == "cloud text"
+    assert chunks[0]["page_number"] == 2
+    assert chunks[0]["embedding"].tolist() == [0.5, 0.25]

@@ -21,3 +21,18 @@ def save_chunk(connection, document_id, chunk, embedding):
         "INSERT INTO chunks (document_id, page_number, text, embedding) VALUES (?, ?, ?, ?)",
         (document_id, chunk["page_number"], chunk["text"], embedding_bytes),
     )
+
+
+def load_chunks(connection, document_id):
+    """Return the chunks of one document, in course order."""
+    rows = connection.execute(
+        "SELECT id, page_number, text, embedding FROM chunks WHERE document_id = ? ORDER BY id",
+        (document_id,),
+    )
+    chunks = []
+    for chunk_id, page_number, text, embedding_bytes in rows:
+        # The opposite of tobytes: turn the raw bytes back into numbers
+        embedding = np.frombuffer(embedding_bytes, dtype=np.float32)
+        chunk = {"id": chunk_id, "page_number": page_number, "text": text, "embedding": embedding}
+        chunks.append(chunk)
+    return chunks

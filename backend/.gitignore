@@ -2,8 +2,5 @@
 .venv
 __pycache__/
 
-# My course PDFs
-*.pdf
-
 # My database
 data/

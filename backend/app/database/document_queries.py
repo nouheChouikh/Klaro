@@ -23,6 +23,16 @@ def save_chunk(connection, document_id, chunk, embedding):
     )
 
 
+def load_documents(connection):
+    """Return all the documents, oldest first."""
+    rows = connection.execute("SELECT id, name FROM documents ORDER BY id")
+    documents = []
+    for document_id, name in rows:
+        document = {"id": document_id, "name": name}
+        documents.append(document)
+    return documents
+
+
 def load_chunks(connection, document_id):
     """Return the chunks of one document, in course order."""
     rows = connection.execute(

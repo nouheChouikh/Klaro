@@ -1,9 +1,10 @@
 from pypdf import PdfReader
 
 
-def read_pages(pdf_path):
+def read_pages(pdf_file):
     """Reads a pdf, return each page with its number and its text as a list of dictionaries."""
-    reader = PdfReader(pdf_path)
+    # pdf_file can be a path or an open file, like an uploaded file
+    reader = PdfReader(pdf_file)
     pages = []
     for page_number, pdf_page in enumerate(reader.pages, start=1):
         page_text = pdf_page.extract_text()

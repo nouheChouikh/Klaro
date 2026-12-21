@@ -1,9 +1,10 @@
 # The model only knows the course through the extracts we give it.
-# The last line asks it to list the pages it used, so we can show them under the answer.
+# The last line asks for the pages it used, so we can show them under the answer.
+# "answer" and "pages" are the two fields of ANSWER_FORMAT in ollama_client.py
 INSTRUCTIONS = """You answer questions about a course.
 Use only the course extracts below.
 If the answer is not in the extracts, say that the course does not answer it.
-End with one line that starts with "Sources:" followed by the pages you used, each page once."""
+Write your answer in "answer". Write in "pages" the pages you used, each page once."""
 
 
 def build_prompt(question, chunks):

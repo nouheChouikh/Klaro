@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from app.config import DATABASE_PATH
 from app.database.connection import open_connection
 from app.database.tables import create_tables
-from app.routers import documents
+from app.routers import documents, questions
 
 
 @asynccontextmanager
@@ -21,5 +21,6 @@ async def lifespan(app):
 
 
 app = FastAPI(lifespan=lifespan)
-# Add the endpoints written in routers/documents.py
+# Add the endpoints written in the routers folder
 app.include_router(documents.router)
+app.include_router(questions.router)

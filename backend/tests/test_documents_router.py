@@ -3,12 +3,47 @@ import io
 from fastapi.testclient import TestClient
 from pypdf import PdfWriter
 
+from app.database.connection import open_connection
+from app.database.tables import create_tables
 from app.main import app
 from app.routers import documents
 
 # TestClient sends requests straight to our app, without starting a server.
 # The lifespan does not run, so the real database is never created or touched
+# a test that needs the database must replace DATABASE_PATH with a temporary one
 client = TestClient(app)
+
+
+# A fake read_pages, used by two tests: one page with enough words (15 or more)
+def fake_read_pages(pdf_file):
+    text = "Cloud computing gives access to servers, storage and software over the internet, when you need them."
+    return [{"page_number": 1, "text": text}]
+
+
+def test_an_uploaded_document_is_saved_and_appears_in_the_list(monkeypatch, tmp_path):
+    # Prepare: a new database in a temporary folder, with empty tables
+    database_path = tmp_path / "klaro.db"
+    connection = open_connection(database_path)
+    create_tables(connection)
+    connection.close()
+
+    # Prepare: a fake embed_texts that returns one invented embedding per text
+    def fake_embed_texts(texts):
+        return [[0.1, 0.2] for text in texts]
+
+    # Prepare: make documents.py use the temporary database and the two fakes
+    monkeypatch.setattr(documents, "DATABASE_PATH", database_path)
+    monkeypatch.setattr(documents, "read_pages", fake_read_pages)
+    monkeypatch.setattr(documents, "embed_texts", fake_embed_texts)
+
+    # Code to test: upload a document, then ask for the list
+    upload_response = client.post("/documents", files={"pdf": ("course.pdf", b"any content")})
+    list_response = client.get("/documents")
+
+    # Check: the upload worked, and the document is in the list
+    assert upload_response.status_code == 200
+    assert upload_response.json() == {"id": 1, "name": "course.pdf"}
+    assert list_response.json() == [{"id": 1, "name": "course.pdf"}]
 
 
 def test_a_file_that_is_not_a_pdf_is_refused():
@@ -40,11 +75,6 @@ def test_a_pdf_without_text_is_refused():
 
 
 def test_ollama_not_running_gives_a_clear_message(monkeypatch):
-    # Prepare: a fake read_pages that returns one page with enough words (15 or more)
-    def fake_read_pages(pdf_file):
-        text = "Cloud computing gives access to servers, storage and software over the internet, when you need them."
-        return [{"page_number": 1, "text": text}]
-
     # Prepare: a fake embed_texts that fails like the ollama package when Ollama is off
     def fake_embed_texts(texts):
         raise ConnectionError("Failed to connect to Ollama")

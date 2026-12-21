@@ -1,6 +1,8 @@
+import sqlite3
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.responses import JSONResponse
 
 from app.config import DATABASE_PATH
 from app.database.connection import open_connection
@@ -24,3 +26,20 @@ app = FastAPI(lifespan=lifespan)
 # Add the endpoints written in the routers folder
 app.include_router(documents.router)
 app.include_router(questions.router)
+
+
+# Ollama is the only service the backend reaches over the network,
+# so a ConnectionError always means that Ollama is not running
+@app.exception_handler(ConnectionError)
+def ollama_not_running(request, error):
+    """Reply with a clear message instead of "Internal Server Error"."""
+    message = "Ollama is not running. Start Ollama and try again."
+    return JSONResponse(status_code=503, content={"detail": message})
+
+
+# Every SQLite error belongs to the sqlite3.Error family
+@app.exception_handler(sqlite3.Error)
+def database_error(request, error):
+    """Reply with the reason why the database failed."""
+    message = f"Database error: {error}"
+    return JSONResponse(status_code=500, content={"detail": message})

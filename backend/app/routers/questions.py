@@ -26,5 +26,5 @@ def ask_question(question_request: QuestionRequest):
     question_embedding = embed_texts([question_request.question])[0]
     closest_chunks = find_closest_chunks(question_embedding, chunks)
     prompt = build_prompt(question_request.question, closest_chunks)
-    answer = generate_answer(prompt)
-    return {"answer": answer}
+    model_answer = generate_answer(prompt)
+    return {"answer": model_answer["answer"], "pages": model_answer["pages"]}

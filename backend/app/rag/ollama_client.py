@@ -1,8 +1,20 @@
+import json
+
 import ollama
 
 EMBEDDING_MODEL = "bge-m3"
 TEXTS_PER_CALL = 32
 ANSWER_MODEL = "llama3.2:3b"
+
+# The fixed format: Ollama only lets the model write JSON with these two fields
+ANSWER_FORMAT = {
+    "type": "object",
+    "properties": {
+        "answer": {"type": "string"},
+        "pages": {"type": "array", "items": {"type": "integer"}},
+    },
+    "required": ["answer", "pages"],
+}
 
 
 def embed_texts(texts):
@@ -22,6 +34,7 @@ def embed_texts(texts):
 
 
 def generate_answer(prompt):
-    """Send the prompt to the model and return its answer."""
-    response = ollama.generate(model=ANSWER_MODEL, prompt=prompt)
-    return response["response"]
+    """Send the prompt to the model and return its answer and the pages it used."""
+    response = ollama.generate(model=ANSWER_MODEL, prompt=prompt, format=ANSWER_FORMAT)
+    # The model writes JSON as text, json.loads turns it into a dictionary
+    return json.loads(response["response"])

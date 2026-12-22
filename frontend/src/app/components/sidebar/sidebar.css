@@ -1,0 +1,47 @@
+/* :host is the sidebar itself: <app-sidebar> */
+:host {
+  display: block;
+  box-sizing: border-box; /* the padding is counted inside the width and height */
+  width: 260px;
+  height: 100vh; /* the full height of the window */
+  padding: 16px;
+  background-color: #f3f3f3;
+}
+
+/* The title on the left, the + button on the right */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* The + button: a simple square, grey when the mouse is on it */
+button {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background-color: transparent;
+  font-size: 20px;
+  cursor: pointer; /* the hand cursor */
+}
+
+button:hover {
+  background-color: #e0e0e0;
+}
+
+.error {
+  color: #c62828;
+}
+
+/* Remove the bullet points and the space the browser adds to a list */
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  padding: 8px 0;
+  overflow-wrap: anywhere; /* a very long file name goes to the next line */
+}

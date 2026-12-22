@@ -1,1 +1,5 @@
-/* You can add global styles to this file, and also import other style files */
+/* The CSS for the whole page. Each component also has its own CSS file */
+body {
+  margin: 0; /* the browser adds 8px by default */
+  font-family: system-ui, sans-serif; /* the computer's own font */
+}

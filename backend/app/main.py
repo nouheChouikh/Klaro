@@ -2,9 +2,10 @@ import sqlite3
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.config import DATABASE_PATH
+from app.config import DATABASE_PATH, FRONTEND_URL
 from app.database.connection import open_connection
 from app.database.tables import create_tables
 from app.routers import documents, questions
@@ -23,6 +24,9 @@ async def lifespan(app):
 
 
 app = FastAPI(lifespan=lifespan)
+# Without this, the browser refuses to give our replies to the Angular page
+# it adds a line to the backend's replies that tells the browser who may read them (exp : access-control-allow-origin: http://localhost:4200)
+app.add_middleware(CORSMiddleware, allow_origins=[FRONTEND_URL])
 # Add the endpoints written in the routers folder
 app.include_router(documents.router)
 app.include_router(questions.router)

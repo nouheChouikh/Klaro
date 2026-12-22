@@ -1,11 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
+
+import { Sidebar } from './components/sidebar/sidebar';
 
 @Component({
-  imports: [],
+  imports: [Sidebar],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
-export class App {
-  protected readonly title = signal('klaro');
-}
+export class App {}

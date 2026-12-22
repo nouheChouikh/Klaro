@@ -1,0 +1,25 @@
+<!-- The title and the + button, on one line -->
+<div class="header">
+  <h2>Documents</h2>
+  <!-- The + button opens the hidden file window below. Disabled while a PDF is read -->
+  <button type="button" title="Upload a PDF" (click)="fileInput.click()" [disabled]="isUploading()">
+    +
+  </button>
+</div>
+
+<!-- The browser's own file picker, hidden. (change) runs when a file is chosen -->
+<input #fileInput type="file" accept=".pdf" hidden (change)="uploadChosenFile(fileInput)" />
+
+@if (isUploading()) {
+  <p>Reading the PDF...</p>
+}
+
+@if (errorMessage() !== '') {
+  <p class="error">{{ errorMessage() }}</p>
+}
+
+<ul>
+  @for (document of documents(); track document.id) {
+    <li>{{ document.name }}</li>
+  }
+</ul>

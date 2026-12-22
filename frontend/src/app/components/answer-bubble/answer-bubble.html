@@ -1,0 +1,15 @@
+<!-- One of three states: the error, the answer with its pages, or still thinking -->
+<div class="bubble">
+  @if (errorMessage() !== '') {
+    <p class="error">{{ errorMessage() }}</p>
+  } @else if (reply(); as receivedReply) {
+    <p class="answer">{{ receivedReply.answer }}</p>
+    <!-- No pages when the model says the course does not answer the question -->
+    @if (receivedReply.pages.length > 0) {
+      <!-- join(', ') turns [25, 28] into "25, 28", like ', '.join() in Python -->
+      <p class="pages">Pages: {{ receivedReply.pages.join(', ') }}</p>
+    }
+  } @else {
+    <p class="thinking">Thinking...</p>
+  }
+</div>

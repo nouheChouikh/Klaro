@@ -1,0 +1,4 @@
+/* :host is the whole app: <app-root>. The sidebar on the left, the chat on the right */
+:host {
+  display: flex;
+}

@@ -26,7 +26,13 @@ async def lifespan(app):
 app = FastAPI(lifespan=lifespan)
 # Without this, the browser refuses to give our replies to the Angular page
 # it adds a line to the backend's replies that tells the browser who may read them (exp : access-control-allow-origin: http://localhost:4200)
-app.add_middleware(CORSMiddleware, allow_origins=[FRONTEND_URL])
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[FRONTEND_URL],
+    # Also answers the browser's "may I?" (preflight) before the page sends JSON
+    allow_methods=["GET", "POST"],  # the kinds of requests the page sends
+    allow_headers=["Content-Type"],  # the line that says "this body is JSON"
+)
 # Add the endpoints written in the routers folder
 app.include_router(documents.router)
 app.include_router(questions.router)

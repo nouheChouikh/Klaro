@@ -1,0 +1,28 @@
+<!-- "as document": when a document is selected, call it "document" inside the block -->
+@if (selectedDocument(); as document) {
+  <h2>Ask a question about {{ document.name }}</h2>
+
+  <!-- The conversation: for each message, its question bubble and its answer bubble -->
+  <!-- track $index: Angular recognises each message by its position in the list -->
+  <div class="messages">
+    @for (message of messages(); track $index) {
+      <app-question-bubble [question]="message.question" />
+      <app-answer-bubble [reply]="message.reply" [errorMessage]="message.errorMessage" />
+    }
+  </div>
+
+  <!-- (ngSubmit) runs on Enter in the box or on Send, and stops the page from reloading -->
+  <form class="question-form" (ngSubmit)="sendQuestion()">
+    <!-- [(ngModel)]: what you type goes into typedQuestion, and typedQuestion.set('') empties the box -->
+    <!-- name: Angular needs it for [(ngModel)] inside a form -->
+    <input
+      type="text"
+      name="question"
+      placeholder="Ask a question..."
+      [(ngModel)]="typedQuestion"
+    />
+    <button type="submit" [disabled]="isWaitingForAnswer()">Send</button>
+  </form>
+} @else {
+  <p class="hint">Choose a document in the sidebar.</p>
+}

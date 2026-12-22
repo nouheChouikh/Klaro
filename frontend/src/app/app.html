@@ -1,1 +1,6 @@
-<app-sidebar />
+<!-- The sidebar sends up the clicked document. App keeps it and gives it to both children -->
+<app-sidebar
+  [selectedDocument]="selectedDocument()"
+  (documentSelected)="selectedDocument.set($event)"
+/>
+<app-chat [selectedDocument]="selectedDocument()" />

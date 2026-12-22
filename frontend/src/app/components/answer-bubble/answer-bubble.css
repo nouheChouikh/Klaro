@@ -1,0 +1,36 @@
+/* :host is the answer bubble itself: <app-answer-bubble>. The bubble stays on the left */
+:host {
+  display: block;
+}
+
+.bubble {
+  max-width: 85%; /* answers are longer than questions, so they get more width */
+  margin: 8px 0;
+  padding: 10px 14px;
+  border: 1px solid #e0e0e0;
+  border-radius: 16px;
+  overflow-wrap: anywhere; /* a very long word goes to the next line */
+}
+
+/* Remove the browser's space above the first line and below the last one */
+p {
+  margin: 0;
+}
+
+.answer {
+  white-space: pre-line; /* keep the line breaks the model writes */
+}
+
+.pages {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #666666;
+}
+
+.thinking {
+  color: #666666;
+}
+
+.error {
+  color: #c62828;
+}

@@ -1,7 +1,8 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 
 import { CourseDocument } from '../models/course-document';
+import { QuestionReply } from '../models/question-reply';
 
 // The address of the FastAPI server
 const BACKEND_URL = 'http://localhost:8000';
@@ -23,5 +24,22 @@ export class BackendClient {
     const form = new FormData();
     form.append('pdf', pdf);
     return this.http.post<CourseDocument>(`${BACKEND_URL}/documents`, form);
+  }
+
+  // Prepare the request POST /questions
+  // The two names must match QuestionRequest in FastAPI: document_id and question
+  askQuestion(documentId: number, question: string) {
+    const questionRequest = { document_id: documentId, question: question };
+    return this.http.post<QuestionReply>(`${BACKEND_URL}/questions`, questionRequest);
+  }
+
+  // Find the text to show when a request failed
+  getErrorMessage(error: HttpErrorResponse) {
+    // Status 0: no reply reached the page, usually because the backend is not running
+    if (error.status === 0) {
+      return 'Cannot reach the backend. Check that it is running.';
+    }
+    // Our backend puts its message in "detail", like in /docs
+    return error.error.detail;
   }
 }

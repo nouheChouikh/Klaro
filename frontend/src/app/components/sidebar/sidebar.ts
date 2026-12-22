@@ -63,19 +63,9 @@ export class Sidebar implements OnInit {
       },
       // The backend refused the file, or could not be reached
       error: (error: HttpErrorResponse) => {
-        this.errorMessage.set(this.getErrorMessage(error));
+        this.errorMessage.set(this.backendClient.getErrorMessage(error));
         this.isUploading.set(false);
       },
     });
-  }
-
-  // Find the text to show when the upload failed
-  private getErrorMessage(error: HttpErrorResponse) {
-    // Status 0: no reply reached the page, usually because the backend is not running
-    if (error.status === 0) {
-      return 'Cannot reach the backend. Check that it is running.';
-    }
-    // Our backend puts its message in "detail", like in /docs
-    return error.error.detail;
   }
 }

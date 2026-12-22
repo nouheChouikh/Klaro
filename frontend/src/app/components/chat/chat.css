@@ -1,8 +1,47 @@
-/* :host is the chat itself: <app-chat> */
+/* :host is the chat itself: <app-chat>. A column: the title, the messages, the form at the bottom */
 :host {
-  display: block;
+  display: flex;
+  flex-direction: column;
   flex: 1; /* take all the width the sidebar leaves */
+  box-sizing: border-box; /* the padding is counted inside the height */
+  height: 100vh; /* the full height of the window, so the form stays at the bottom */
   padding: 16px 32px;
+}
+
+/* The messages take all the free height, and scroll when there are many */
+.messages {
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* The text box and the Send button on one line */
+.question-form {
+  display: flex;
+  gap: 8px;
+  padding-top: 16px;
+}
+
+.question-form input {
+  flex: 1; /* the box takes all the width the button leaves */
+  padding: 10px 14px;
+  border: 1px solid #cccccc;
+  border-radius: 16px;
+  font: inherit; /* a text box does not use the page's font by default */
+}
+
+.question-form button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 16px;
+  background-color: #333333;
+  color: white;
+  font: inherit;
+  cursor: pointer; /* the hand cursor */
+}
+
+.question-form button:disabled {
+  background-color: #999999;
+  cursor: default;
 }
 
 .hint {

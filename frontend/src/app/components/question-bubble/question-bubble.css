@@ -1,0 +1,14 @@
+/* :host is the question bubble itself: <app-question-bubble>. It pushes the bubble to the right */
+:host {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.bubble {
+  max-width: 70%; /* a long question goes to the next line instead of taking all the width */
+  margin: 8px 0;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background-color: #ececec;
+  overflow-wrap: anywhere; /* a very long word goes to the next line */
+}

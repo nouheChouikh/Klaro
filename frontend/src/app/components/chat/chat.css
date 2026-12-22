@@ -1,0 +1,10 @@
+/* :host is the chat itself: <app-chat> */
+:host {
+  display: block;
+  flex: 1; /* take all the width the sidebar leaves */
+  padding: 16px 32px;
+}
+
+.hint {
+  color: #666666;
+}

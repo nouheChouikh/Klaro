@@ -1,14 +1,10 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 
+import { CourseDocument } from '../models/course-document';
+
 // The address of the FastAPI server
 const BACKEND_URL = 'http://localhost:8000';
-
-// What the backend sends for one document
-export interface CourseDocument {
-  id: number;
-  name: string;
-}
 
 // The only file that talks to the backend
 // providedIn: 'root' means one BackendClient, shared by the whole app

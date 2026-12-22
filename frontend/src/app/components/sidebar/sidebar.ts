@@ -1,7 +1,8 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, input, output, signal } from '@angular/core';
 
-import { BackendClient, CourseDocument } from '../../services/backend-client';
+import { CourseDocument } from '../../models/course-document';
+import { BackendClient } from '../../services/backend-client';
 
 @Component({
   selector: 'app-sidebar',
@@ -10,6 +11,12 @@ import { BackendClient, CourseDocument } from '../../services/backend-client';
 })
 export class Sidebar implements OnInit {
   private backendClient = inject(BackendClient);
+
+  // No "private" or "protected": the parent (App) must reach the output and the input
+  // Sent up to App when a document name is clicked
+  documentSelected = output<CourseDocument>();
+  // Given back by App (single source of truth): the selected document, so its name is painted grey. null = none yet
+  selectedDocument = input<CourseDocument | null>(null);
 
   // The documents shown in the sidebar: empty until the backend replies
   protected documents = signal<CourseDocument[]>([]);
@@ -25,6 +32,12 @@ export class Sidebar implements OnInit {
     request.subscribe((loadedDocuments) => {
       this.documents.set(loadedDocuments);
     });
+  }
+
+  // True for the selected document: its name is painted grey
+  protected isSelected(document: CourseDocument) {
+    const selectedDocument = this.selectedDocument();
+    return selectedDocument !== null && selectedDocument.id === document.id;
   }
 
   // Runs when a file was chosen in the file window

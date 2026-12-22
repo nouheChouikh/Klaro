@@ -1,0 +1,6 @@
+<!-- "as document": when a document is selected, call it "document" inside the block -->
+@if (selectedDocument(); as document) {
+  <h2>Ask a question about {{ document.name }}</h2>
+} @else {
+  <p class="hint">Choose a document in the sidebar.</p>
+}

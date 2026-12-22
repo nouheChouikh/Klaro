@@ -15,19 +15,24 @@
   align-items: center;
 }
 
-/* The + button: a simple square, grey when the mouse is on it */
+/* All the buttons of the sidebar: no border, no background, grey when the mouse is on them */
 button {
-  width: 32px;
-  height: 32px;
   border: none;
   border-radius: 8px;
   background-color: transparent;
-  font-size: 20px;
+  font: inherit; /* a button does not use the page's font by default */
   cursor: pointer; /* the hand cursor */
 }
 
 button:hover {
   background-color: #e0e0e0;
+}
+
+/* The + button: a simple square */
+.upload-button {
+  width: 32px;
+  height: 32px;
+  font-size: 20px;
 }
 
 .error {
@@ -41,7 +46,15 @@ ul {
   list-style: none;
 }
 
-li {
-  padding: 8px 0;
+/* One document name: the whole width of the sidebar, the text on the left */
+.document {
+  width: 100%;
+  padding: 8px;
+  text-align: left;
   overflow-wrap: anywhere; /* a very long file name goes to the next line */
+}
+
+/* The selected document. After button:hover, so it stays darker under the mouse too */
+.document.selected {
+  background-color: #d6d6d6;
 }

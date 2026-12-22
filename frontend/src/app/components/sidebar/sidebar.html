@@ -2,7 +2,13 @@
 <div class="header">
   <h2>Documents</h2>
   <!-- The + button opens the hidden file window below. Disabled while a PDF is read -->
-  <button type="button" title="Upload a PDF" (click)="fileInput.click()" [disabled]="isUploading()">
+  <button
+    type="button"
+    class="upload-button"
+    title="Upload a PDF"
+    (click)="fileInput.click()"
+    [disabled]="isUploading()"
+  >
     +
   </button>
 </div>
@@ -20,6 +26,16 @@
 
 <ul>
   @for (document of documents(); track document.id) {
-    <li>{{ document.name }}</li>
+    <li>
+      <!-- A button, so it also works with the keyboard. A click sends the document up to App -->
+      <button
+        type="button"
+        class="document"
+        [class.selected]="isSelected(document)"
+        (click)="documentSelected.emit(document)"
+      >
+        {{ document.name }}
+      </button>
+    </li>
   }
 </ul>

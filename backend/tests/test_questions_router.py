@@ -28,27 +28,27 @@ def test_a_question_is_answered_from_the_selected_document(monkeypatch, tmp_path
     def fake_embed_texts(texts):
         return [[0.1, 0.2] for text in texts]
 
-    # Prepare: a fake model that keeps the prompt it receives and returns an invented answer
+    # Prepare: a fake LLM that keeps the prompt it receives and returns an invented reply
     received_prompts = []
-    model_answer = {"answer": "It belongs to one company.", "pages": [3]}
+    invented_reply = {"answer": "It belongs to one company.", "pages": [3]}
 
-    def fake_generate_answer(prompt):
+    def fake_generate_reply(prompt):
         received_prompts.append(prompt)
-        return model_answer
+        return invented_reply
 
     # Prepare: make questions.py use the temporary database and the two fakes
     monkeypatch.setattr(questions, "DATABASE_PATH", database_path)
     monkeypatch.setattr(questions, "embed_texts", fake_embed_texts)
-    monkeypatch.setattr(questions, "generate_answer", fake_generate_answer)
+    monkeypatch.setattr(questions, "generate_reply", fake_generate_reply)
 
     # Code to test: ask a question about the cloud document
     question_request = {"document_id": cloud_document_id, "question": "What is a private cloud?"}
     response = client.post("/questions", json=question_request)
 
-    # Check: the model received the text of the cloud document only
+    # Check: the LLM received the text of the cloud document only
     assert cloud_text in received_prompts[0]
     assert cooking_text not in received_prompts[0]
 
     # Check: the reply has the answer and its pages
     assert response.status_code == 200
-    assert response.json() == model_answer
+    assert response.json() == invented_reply

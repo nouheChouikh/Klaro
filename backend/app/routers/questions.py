@@ -4,7 +4,7 @@ from pydantic import BaseModel
 from app.config import DATABASE_PATH
 from app.database.connection import open_connection
 from app.database.document_queries import load_chunks
-from app.rag.ollama_client import embed_texts, generate_answer
+from app.rag.ollama_client import embed_texts, generate_reply
 from app.rag.prompt import build_prompt
 from app.rag.search import find_closest_chunks
 
@@ -26,5 +26,5 @@ def ask_question(question_request: QuestionRequest):
     question_embedding = embed_texts([question_request.question])[0]
     closest_chunks = find_closest_chunks(question_embedding, chunks)
     prompt = build_prompt(question_request.question, closest_chunks)
-    model_answer = generate_answer(prompt)
-    return {"answer": model_answer["answer"], "pages": model_answer["pages"]}
+    reply = generate_reply(prompt)
+    return {"answer": reply["answer"], "pages": reply["pages"]}

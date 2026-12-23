@@ -1,6 +1,6 @@
-# Answer evaluation
+# Cited pages evaluation
 
-2026-12-23 12:57 · nist cloud computing.pdf · bge-m3 · 72 chunks of up to 200 words, 40 words overlap · 5 chunks per question · llama3.2:3b at temperature 0
+2026-12-23 14:50 · nist cloud computing.pdf · bge-m3 · 72 chunks of up to 200 words, 40 words overlap · 5 chunks per question · llama3.2:3b at temperature 0
 
 **69 of 89 tested questions pass (78%)**
 
@@ -10,7 +10,7 @@ Not tested, the search missed: 9, 22, 27, 32, 33, 34, 36, 57, 70, 74, 89
 
 Passed questions that cited more than one page: 12 of 69
 
-| # | Question | Correct page | Model cited | Result |
+| # | Question | Expected page | LLM cited | Result |
 |---|---|---|---|---|
 | 1 | What real-world comparison is used to explain the cloud carrier's job? | 7 | 15 | FAIL |
 | 2 | Who put NIST in charge of leading the US government's cloud standards work? | 8 | 8 | pass |

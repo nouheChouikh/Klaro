@@ -1,4 +1,4 @@
-# Measures the search: for each test case of the ground truth, is the answer phrase
+# Measures the search: for each test case of the ground truth, is the expected phrase
 # in one of the chunks the search returns for its question?
 # Run it from the backend folder: .venv\Scripts\python.exe -m evaluation.evaluate_search
 # It needs Ollama, with bge-m3 only. It writes its results in reports/search.md
@@ -24,7 +24,8 @@ REPORT_PATH = EVALUATION_FOLDER / "reports" / "search.md"
 def load_ground_truth():
     """Return the PDF's file name and the test cases.
 
-    A test case is one question with the answer we expect: its page and a phrase copied from the PDF.
+    A test case is one question and where the PDF answers it:
+    the expected page and a phrase copied from that page, the expected phrase.
     """
     with open(GROUND_TRUTH_PATH, encoding="utf-8") as ground_truth_file:
         return json.load(ground_truth_file)
@@ -58,44 +59,26 @@ def search_every_question(test_cases, chunks):
     return closest_chunks_per_question
 
 
-def is_found(answer_phrase, closest_chunks):
-    """True if the answer phrase is in one of the closest chunks."""
+def is_found(expected_phrase, closest_chunks):
+    """True if the expected phrase is in one of the closest chunks."""
     for chunk in closest_chunks:
-        if answer_phrase in chunk["text"]:
+        if expected_phrase in chunk["text"]:
             return True
     return False
 
 
-def get_found_pages(closest_chunks):
-    """Return the pages of the closest chunks, each page once."""
-    found_pages = []
-    # The closest chunks come in course order, so the pages are already in order
-    for chunk in closest_chunks:
-        if chunk["page_number"] not in found_pages:
-            found_pages.append(chunk["page_number"])
-    return found_pages
-
-
 def check_every_test_case(test_cases, closest_chunks_per_question):
-    """Return, for each test case, its correct page, the pages the search found, and pass or fail."""
+    """Return, for each test case, its question and whether it passed."""
     results = []
     for index in range(len(test_cases)):
         test_case = test_cases[index]
         closest_chunks = closest_chunks_per_question[index]
         result = {
             "question": test_case["question"],
-            "answer_page": test_case["answer_page"],
-            "found_pages": get_found_pages(closest_chunks),
-            "passed": is_found(test_case["answer_phrase"], closest_chunks),
+            "passed": is_found(test_case["expected_phrase"], closest_chunks),
         }
         results.append(result)
     return results
-
-
-def pages_to_text(pages):
-    """Turn [7, 10, 11] into "7, 10, 11" for the report."""
-    page_texts = [str(page) for page in pages]
-    return ", ".join(page_texts)
 
 
 def write_report(pdf_file_name, chunk_count, results):
@@ -110,8 +93,7 @@ def write_report(pdf_file_name, chunk_count, results):
         else:
             result_text = "FAIL"
             failed_question_numbers.append(str(number))
-        found_pages_text = pages_to_text(result["found_pages"])
-        row = f"| {number} | {result['question']} | {result['answer_page']} | {found_pages_text} | {result_text} |"
+        row = f"| {number} | {result['question']} | {result_text} |"
         rows.append(row)
 
     passed_count = len(results) - len(failed_question_numbers)
@@ -139,8 +121,8 @@ def write_report(pdf_file_name, chunk_count, results):
         "",
         failed_text,
         "",
-        "| # | Question | Correct page | Search found | Result |",
-        "|---|---|---|---|---|",
+        "| # | Question | Result |",
+        "|---|---|---|",
     ]
     lines.extend(rows)
     # Create the reports folder the first time, do nothing if it already exists
@@ -160,6 +142,6 @@ def main():
 
 
 # Runs main() only when this file is started directly,
-# not when evaluate_answers.py imports its functions
+# not when evaluate_cited_pages.py imports its functions
 if __name__ == "__main__":
     main()

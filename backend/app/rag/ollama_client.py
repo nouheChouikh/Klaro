@@ -4,15 +4,16 @@ import ollama
 
 EMBEDDING_MODEL = "bge-m3"
 TEXTS_PER_CALL = 32
-ANSWER_MODEL = "llama3.2:3b"
-# How random the model's word choice is. At 0 it always picks its most likely next word,
-# so the same question practically always gets the same answer.
+REPLY_MODEL = "llama3.2:3b"
+# How random the LLM's word choice is. At 0 it always picks its most likely next word,
+# so the same question practically always gets the same reply.
 # Without this setting, Ollama uses 0.8: made for chat, where variety sounds natural.
-# For a course we want the same faithful answer, and an evaluation that does not move by chance
-ANSWER_TEMPERATURE = 0
+# For a course we want the same faithful reply, and an evaluation that does not move by chance
+REPLY_TEMPERATURE = 0
 
-# The fixed format: Ollama only lets the model write JSON with these two fields
-ANSWER_FORMAT = {
+# The reply's fixed format: Ollama only lets the LLM write JSON with these two fields.
+# "answer" is the text the LLM writes, "pages" is the list of pages it cites
+REPLY_FORMAT = {
     "type": "object",
     "properties": {
         "answer": {"type": "string"},
@@ -38,13 +39,13 @@ def embed_texts(texts):
     return embeddings
 
 
-def generate_answer(prompt):
-    """Send the prompt to the model and return its answer and the pages it used."""
+def generate_reply(prompt):
+    """Send the prompt to the LLM and return its reply: the answer and the pages it cites."""
     response = ollama.generate(
-        model=ANSWER_MODEL,
+        model=REPLY_MODEL,
         prompt=prompt,
-        format=ANSWER_FORMAT,
-        options={"temperature": ANSWER_TEMPERATURE},
+        format=REPLY_FORMAT,
+        options={"temperature": REPLY_TEMPERATURE},
     )
-    # The model writes JSON as text, json.loads turns it into a dictionary
+    # The LLM writes the reply as JSON text, json.loads turns it into a dictionary
     return json.loads(response["response"])

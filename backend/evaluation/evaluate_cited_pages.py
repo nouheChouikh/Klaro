@@ -1,43 +1,42 @@
-# Measures the model: when the search found the answer, does the model cite the correct page?
-# It checks the pages only, not the text of the answer.
-# Run it from the backend folder: .venv\Scripts\python.exe -m evaluation.evaluate_answers
-# It needs Ollama, with bge-m3 and llama3.2:3b. It writes its results in reports/answers.md
+# Measures the cited pages: when the search found the expected phrase, does the LLM cite the expected page?
+# It checks the pages only, not the answer the LLM writes.
+# Run it from the backend folder: .venv\Scripts\python.exe -m evaluation.evaluate_cited_pages
+# It needs Ollama, with bge-m3 and llama3.2:3b. It writes its results in reports/cited_pages.md
 
 from datetime import datetime
 
 from app.rag.chunker import CHUNK_SIZE_WORDS, OVERLAP_WORDS
-from app.rag.ollama_client import ANSWER_MODEL, ANSWER_TEMPERATURE, EMBEDDING_MODEL, generate_answer
+from app.rag.ollama_client import EMBEDDING_MODEL, REPLY_MODEL, REPLY_TEMPERATURE, generate_reply
 from app.rag.prompt import build_prompt
 from app.rag.search import CHUNKS_PER_QUESTION
 from evaluation.evaluate_search import (
     EVALUATION_FOLDER,
     is_found,
     load_ground_truth,
-    pages_to_text,
     prepare_chunks,
     search_every_question,
 )
 
-REPORT_PATH = EVALUATION_FOLDER / "reports" / "answers.md"
+REPORT_PATH = EVALUATION_FOLDER / "reports" / "cited_pages.md"
 
 
 def get_cited_pages(question, closest_chunks):
-    """Ask the model the question with its closest chunks, like the app does, and return the pages it cites."""
+    """Ask the LLM the question with its closest chunks, like the app does, and return the pages it cites."""
     prompt = build_prompt(question, closest_chunks)
-    answer = generate_answer(prompt)
-    return answer["pages"]
+    reply = generate_reply(prompt)
+    return reply["pages"]
 
 
 def check_every_test_case(test_cases, closest_chunks_per_question):
-    """Return, for each test case, its correct page, the pages the model cites, and its outcome."""
+    """Return, for each test case, its expected page, the pages the LLM cites, and its outcome."""
     results = []
     for index in range(len(test_cases)):
         test_case = test_cases[index]
         closest_chunks = closest_chunks_per_question[index]
-        # The model only gets a fair test when the search brought it the answer
-        if is_found(test_case["answer_phrase"], closest_chunks):
+        # The LLM only gets a fair test when the search brought it the expected phrase
+        if is_found(test_case["expected_phrase"], closest_chunks):
             cited_pages = get_cited_pages(test_case["question"], closest_chunks)
-            if test_case["answer_page"] in cited_pages:
+            if test_case["expected_page"] in cited_pages:
                 outcome = "pass"
             else:
                 outcome = "FAIL"
@@ -46,7 +45,7 @@ def check_every_test_case(test_cases, closest_chunks_per_question):
             outcome = "not tested"
         result = {
             "question": test_case["question"],
-            "answer_page": test_case["answer_page"],
+            "expected_page": test_case["expected_page"],
             "cited_pages": cited_pages,
             "outcome": outcome,
         }
@@ -55,10 +54,16 @@ def check_every_test_case(test_cases, closest_chunks_per_question):
 
 
 def cites_more_than_one_page(cited_pages):
-    """True if the model cites two different pages or more."""
+    """True if the LLM cites two different pages or more."""
     # set() keeps each page once, so [21, 21] counts as one page
     different_pages = set(cited_pages)
     return len(different_pages) > 1
+
+
+def pages_to_text(pages):
+    """Turn [7, 10, 11] into "7, 10, 11" for the report."""
+    page_texts = [str(page) for page in pages]
+    return ", ".join(page_texts)
 
 
 def question_numbers_to_text(question_numbers):
@@ -74,7 +79,7 @@ def write_report(pdf_file_name, chunk_count, results):
     rows = []
     failed_question_numbers = []
     not_tested_question_numbers = []
-    # A model that cites every page would always pass. So we count the passed questions
+    # An LLM that cites every page would always pass. So we count the passed questions
     # that cite more than one page: a number of questions, not a number of pages
     passes_citing_more_than_one_page_count = 0
     for index in range(len(results)):
@@ -87,10 +92,10 @@ def write_report(pdf_file_name, chunk_count, results):
         if result["outcome"] == "pass" and cites_more_than_one_page(result["cited_pages"]):
             passes_citing_more_than_one_page_count = passes_citing_more_than_one_page_count + 1
         cited_pages_text = pages_to_text(result["cited_pages"])
-        row = f"| {number} | {result['question']} | {result['answer_page']} | {cited_pages_text} | {result['outcome']} |"
+        row = f"| {number} | {result['question']} | {result['expected_page']} | {cited_pages_text} | {result['outcome']} |"
         rows.append(row)
 
-    # The score counts only the tested questions: a missed search is not the model's fault
+    # The score counts only the tested questions: a missed search is not the LLM's fault
     tested_count = len(results) - len(not_tested_question_numbers)
     passed_count = tested_count - len(failed_question_numbers)
     percent = round(100 * passed_count / tested_count)
@@ -100,11 +105,11 @@ def write_report(pdf_file_name, chunk_count, results):
         f"{now} · {pdf_file_name} · {EMBEDDING_MODEL} · "
         f"{chunk_count} chunks of up to {CHUNK_SIZE_WORDS} words, {OVERLAP_WORDS} words overlap · "
         f"{CHUNKS_PER_QUESTION} chunks per question · "
-        f"{ANSWER_MODEL} at temperature {ANSWER_TEMPERATURE}"
+        f"{REPLY_MODEL} at temperature {REPLY_TEMPERATURE}"
     )
 
     lines = [
-        "# Answer evaluation",
+        "# Cited pages evaluation",
         "",
         settings_text,
         "",
@@ -116,7 +121,7 @@ def write_report(pdf_file_name, chunk_count, results):
         "",
         f"Passed questions that cited more than one page: {passes_citing_more_than_one_page_count} of {passed_count}",
         "",
-        "| # | Question | Correct page | Model cited | Result |",
+        "| # | Question | Expected page | LLM cited | Result |",
         "|---|---|---|---|---|",
     ]
     lines.extend(rows)
@@ -132,7 +137,7 @@ def main():
     # Round 1, with bge-m3 only: the closest chunks of every question
     chunks = prepare_chunks(pdf_path)
     closest_chunks_per_question = search_every_question(test_cases, chunks)
-    # Round 2, with llama only: the pages the model cites
+    # Round 2, with llama only: the pages the LLM cites
     results = check_every_test_case(test_cases, closest_chunks_per_question)
     write_report(ground_truth["pdf_file_name"], len(chunks), results)
     print("Report written to", REPORT_PATH)

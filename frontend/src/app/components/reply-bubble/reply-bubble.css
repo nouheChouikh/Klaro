@@ -1,10 +1,10 @@
-/* :host is the answer bubble itself: <app-answer-bubble>. The bubble stays on the left */
+/* :host is the reply bubble itself: <app-reply-bubble>. The bubble stays on the left */
 :host {
   display: block;
 }
 
 .bubble {
-  max-width: 85%; /* answers are longer than questions, so they get more width */
+  max-width: 85%; /* replies are longer than questions, so they get more width */
   margin: 8px 0;
   padding: 10px 14px;
   border: 1px solid #e0e0e0;
@@ -18,7 +18,7 @@ p {
 }
 
 .answer {
-  white-space: pre-line; /* keep the line breaks the model writes */
+  white-space: pre-line; /* keep the line breaks the LLM writes */
 }
 
 .pages {

@@ -1,8 +1,8 @@
 import numpy as np
 
-# Why 5: the model has room for 4,096 tokens, for the prompt and the answer together.
+# Why 5: the LLM has room for 4,096 tokens, for the prompt and the reply together.
 # A full chunk takes up to about 385 tokens, so 5 chunks take about 1,925.
-# That leaves about 2,171 tokens for the instructions, the question and the answer.
+# That leaves about 2,171 tokens for the instructions, the question and the reply.
 # 5 is a starting point: we must check it with real questions.
 CHUNKS_PER_QUESTION = 5
 

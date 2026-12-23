@@ -2,12 +2,12 @@
 @if (selectedDocument(); as document) {
   <h2>Ask a question about {{ document.name }}</h2>
 
-  <!-- The conversation: for each message, its question bubble and its answer bubble -->
+  <!-- The conversation: for each message, its question bubble and its reply bubble -->
   <!-- track $index: Angular recognises each message by its position in the list -->
   <div class="messages">
     @for (message of messages(); track $index) {
       <app-question-bubble [question]="message.question" />
-      <app-answer-bubble [reply]="message.reply" [errorMessage]="message.errorMessage" />
+      <app-reply-bubble [reply]="message.reply" [errorMessage]="message.errorMessage" />
     }
   </div>
 
@@ -21,7 +21,7 @@
       placeholder="Ask a question..."
       [(ngModel)]="typedQuestion"
     />
-    <button type="submit" [disabled]="isWaitingForAnswer()">Send</button>
+    <button type="submit" [disabled]="isWaitingForReply()">Send</button>
   </form>
 } @else {
   <p class="hint">Choose a document in the sidebar.</p>

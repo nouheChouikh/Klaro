@@ -1,0 +1,505 @@
+{
+  "pdf_file_name": "nist cloud computing.pdf",
+  "test_cases": [
+    {
+      "question": "What real-world comparison is used to explain the cloud carrier's job?",
+      "expected_page": 7,
+      "expected_phrase": "akin to the power distributor for the electric grid"
+    },
+    {
+      "question": "Who put NIST in charge of leading the US government's cloud standards work?",
+      "expected_page": 8,
+      "expected_phrase": "designated by Federal Chief Information Officer (CIO) Vivek Kundra"
+    },
+    {
+      "question": "In what month and year did NIST officially start its cloud work?",
+      "expected_page": 8,
+      "expected_phrase": "The NIST cloud computing program was formally launched in November 2010"
+    },
+    {
+      "question": "What are the 5 characteristics every cloud service has, according to NIST?",
+      "expected_page": 8,
+      "expected_phrase": "broad network access, resource pooling, rapid elasticity, and measured service"
+    },
+    {
+      "question": "What groups did NIST set up to work on the government's move to the cloud?",
+      "expected_page": 8,
+      "expected_phrase": "Cloud Computing Target Business Use Cases Working Group"
+    },
+    {
+      "question": "Is the reference architecture a blueprint of one particular cloud system?",
+      "expected_page": 9,
+      "expected_phrase": "It does not represent the system architecture of a specific cloud computing system"
+    },
+    {
+      "question": "Over what period was the working group behind the reference architecture active?",
+      "expected_page": 9,
+      "expected_phrase": "active between November 2010 and April 2011"
+    },
+    {
+      "question": "Can an actor in the reference architecture be a company, or only a person?",
+      "expected_page": 10,
+      "expected_phrase": "Each actor is an entity (a person or an organization) that participates in a transaction or process"
+    },
+    {
+      "question": "If I buy cloud services through a broker, do I know which providers are behind it?",
+      "expected_page": 11,
+      "expected_phrase": "the actual cloud providers are invisible to the cloud consumer"
+    },
+    {
+      "question": "Can a customer get a better deal on a provider's prices and contract terms?",
+      "expected_page": 12,
+      "expected_phrase": "and SLAs are non-negotiable, unless the customer expects heavy usage"
+    },
+    {
+      "question": "Besides quality of service, what else can an SLA with a cloud provider cover?",
+      "expected_page": 12,
+      "expected_phrase": "SLAs can cover terms regarding the quality of service, security, remedies for performance failures"
+    },
+    {
+      "question": "What does a customer do, step by step, to start using a cloud service?",
+      "expected_page": 12,
+      "expected_phrase": "A cloud consumer browses the service catalog from a cloud provider, requests the appropriate service"
+    },
+    {
+      "question": "Who typically uses software as a service?",
+      "expected_page": 13,
+      "expected_phrase": "organizations that provide their members with access to software applications"
+    },
+    {
+      "question": "How do SaaS providers charge their customers?",
+      "expected_page": 13,
+      "expected_phrase": "SaaS consumers can be billed based on the number of end users, the time of use"
+    },
+    {
+      "question": "Who are the typical users of a PaaS platform?",
+      "expected_page": 13,
+      "expected_phrase": "PaaS consumers can be application developers who design and implement application software"
+    },
+    {
+      "question": "What do IaaS customers pay for?",
+      "expected_page": 13,
+      "expected_phrase": "such as CPU hours used by virtual computers"
+    },
+    {
+      "question": "What does a PaaS provider give developers to help them build and deploy apps?",
+      "expected_page": 14,
+      "expected_phrase": "such as integrated development environments (IDEs), development version of cloud software, software development kits (SDKs)"
+    },
+    {
+      "question": "Why does IaaS give customers more control than SaaS or PaaS?",
+      "expected_page": 14,
+      "expected_phrase": "has access to more fundamental forms of computing resources and thus has more control"
+    },
+    {
+      "question": "What is a cloud auditor trying to achieve when examining a service's controls?",
+      "expected_page": 15,
+      "expected_phrase": "an independent examination of cloud service controls with the intent to express an opinion thereon"
+    },
+    {
+      "question": "How can an auditor help with keeping data for the right amount of time?",
+      "expected_page": 15,
+      "expected_phrase": "the correct policies are applied to data retention according to relevant rules for the jurisdiction"
+    },
+    {
+      "question": "What is a transport agent?",
+      "expected_page": 16,
+      "expected_phrase": "a business organization that provides physical transport of storage media such as high-capacity hard drives"
+    },
+    {
+      "question": "Which kinds of cloud customers never see or touch the operating system?",
+      "expected_page": 16,
+      "expected_phrase": "The OS layer includes operating system and drivers, and is hidden from SaaS consumers and PaaS consumers"
+    },
+    {
+      "question": "In IaaS, who is responsible for the guest operating systems on the virtual machines?",
+      "expected_page": 16,
+      "expected_phrase": "The IaaS consumers should assume full responsibility for the guest OS"
+    },
+    {
+      "question": "What does the middleware layer provide? Give examples.",
+      "expected_page": 16,
+      "expected_phrase": "provides software building blocks (e.g., libraries, database, and Java virtual machine)"
+    },
+    {
+      "question": "In an outsourced community cloud, who hosts the servers?",
+      "expected_page": 18,
+      "expected_phrase": "an outsourced community cloud, where the server side is outsourced to a hosting company"
+    },
+    {
+      "question": "In an on-site community cloud, can I use other member organizations' resources, or only my own?",
+      "expected_page": 18,
+      "expected_phrase": "A cloud consumer can access the local cloud resources, and also the resources of other participating organizations"
+    },
+    {
+      "question": "Does a SaaS app have to run on IaaS virtual machines?",
+      "expected_page": 20,
+      "expected_phrase": "it can be implemented directly on top of cloud resources without using IaaS virtual machines"
+    },
+    {
+      "question": "Are virtual machines the only way to abstract the physical hardware?",
+      "expected_page": 20,
+      "expected_phrase": "other means of providing the necessary software abstractions are also possible"
+    },
+    {
+      "question": "What is the control part of the resource abstraction and control layer responsible for?",
+      "expected_page": 20,
+      "expected_phrase": "responsible for resource allocation, access control, and usage monitoring"
+    },
+    {
+      "question": "Besides computers and networks, what building-related resources belong to the physical layer?",
+      "expected_page": 20,
+      "expected_phrase": "It also includes facility resources, such as heating, ventilation and air conditioning (HVAC), power, communications"
+    },
+    {
+      "question": "Why are the components drawn in layers stacked on top of each other?",
+      "expected_page": 20,
+      "expected_phrase": "the layering, in a model represents dependency relationships"
+    },
+    {
+      "question": "Can a cloud customer touch the provider's physical hardware directly?",
+      "expected_page": 21,
+      "expected_phrase": "while Cloud Consumers do not have direct access to the physical resources"
+    },
+    {
+      "question": "How does a cloud provider handle its customers' accounts and problems?",
+      "expected_page": 21,
+      "expected_phrase": "Manage customer accounts, open/close/terminate accounts, manage user profiles"
+    },
+    {
+      "question": "What does a cloud provider do with service contracts?",
+      "expected_page": 21,
+      "expected_phrase": "Manage service contracts, setup/negotiate/close/terminate contract"
+    },
+    {
+      "question": "What does inventory management do?",
+      "expected_page": 21,
+      "expected_phrase": "Set up and manage service catalogs"
+    },
+    {
+      "question": "How does a cloud provider deal with invoices and payments?",
+      "expected_page": 21,
+      "expected_phrase": "Manage customer billing information, send billing statements, process received payments, track invoices"
+    },
+    {
+      "question": "How does a cloud provider decide what to charge, and handle promotions?",
+      "expected_page": 22,
+      "expected_phrase": "Evaluate cloud services and determine prices, handle promotions and pricing rules"
+    },
+    {
+      "question": "If I move my virtual machines to another IaaS provider, what do I do with the old provider's custom add-ons in the images?",
+      "expected_page": 22,
+      "expected_phrase": "provider-specific extensions to the VM images need to be removed or recorded upon being ported"
+    },
+    {
+      "question": "To be able to leave a SaaS provider, how should I export and back up my data?",
+      "expected_page": 22,
+      "expected_phrase": "it is essential to perform data extractions and backups in a standard format"
+    },
+    {
+      "question": "Which layers of the cloud architecture does security concern?",
+      "expected_page": 22,
+      "expected_phrase": "security is a cross-cutting aspect of the architecture that spans across all layers of the reference model"
+    },
+    {
+      "question": "What security requirements do cloud systems still need to meet?",
+      "expected_page": 23,
+      "expected_phrase": "authentication, authorization, availability, confidentiality, identity management, integrity, audit, security monitoring, incident response"
+    },
+    {
+      "question": "What security issue is emphasized for SaaS?",
+      "expected_page": 23,
+      "expected_phrase": "an emphasis on Web browser security in SaaS cloud system security considerations"
+    },
+    {
+      "question": "Why is hypervisor security important in IaaS?",
+      "expected_page": 23,
+      "expected_phrase": "hypervisor security for achieving VM isolation has been studied extensively"
+    },
+    {
+      "question": "Why do SaaS, PaaS and IaaS have different attack surfaces?",
+      "expected_page": 23,
+      "expected_phrase": "expose different entry points into cloud systems, which in turn also create different attacking surfaces for adversaries"
+    },
+    {
+      "question": "Why is workload isolation less of a concern in a private cloud?",
+      "expected_page": 23,
+      "expected_phrase": "a public cloud could have unpredictable tenants co-existing with each other"
+    },
+    {
+      "question": "Does an outsourced private cloud need perimeter protection?",
+      "expected_page": 23,
+      "expected_phrase": "an out-sourced private cloud tends to require the establishment of such perimeter protection"
+    },
+    {
+      "question": "Why is security a shared responsibility in the cloud?",
+      "expected_page": 23,
+      "expected_phrase": "The split of control means both parties now share the responsibilities"
+    },
+    {
+      "question": "Who manages the first admin accounts in IaaS?",
+      "expected_page": 23,
+      "expected_phrase": "account management controls for initial system privileged users in IaaS scenarios are typically performed by the IaaS Provider"
+    },
+    {
+      "question": "What are examples of PII?",
+      "expected_page": 24,
+      "expected_phrase": "such as their name, social security number, biometric records"
+    },
+    {
+      "question": "What does the Federal CIO Council say about privacy?",
+      "expected_page": 24,
+      "expected_phrase": "ensure the privacy of the collected personally identifiable information"
+    },
+    {
+      "question": "Does cloud computing create privacy challenges?",
+      "expected_page": 24,
+      "expected_phrase": "it also poses additional privacy challenges to consumers using the clouds"
+    },
+    {
+      "question": "What is taxonomy?",
+      "expected_page": 25,
+      "expected_phrase": "Taxonomy is the science of categorization, or classification, of things based on a predefined system"
+    },
+    {
+      "question": "What does a taxonomy usually contain?",
+      "expected_page": 25,
+      "expected_phrase": "a controlled vocabulary with a hierarchical tree-like structure"
+    },
+    {
+      "question": "How many levels does the cloud taxonomy have?",
+      "expected_page": 25,
+      "expected_phrase": "a four-level taxonomy is presented"
+    },
+    {
+      "question": "What is level 1 of the cloud taxonomy?",
+      "expected_page": 25,
+      "expected_phrase": "Level 1: Role, which indicates a set of obligations and behaviors"
+    },
+    {
+      "question": "What is level 4 of the cloud taxonomy?",
+      "expected_page": 25,
+      "expected_phrase": "Level 4: Sub-component, which present a modular part of a component"
+    },
+    {
+      "question": "What is cloud distribution?",
+      "expected_page": 27,
+      "expected_phrase": "The process of transporting cloud data between Cloud Providers and Cloud Consumers"
+    },
+    {
+      "question": "What does cloud access mean?",
+      "expected_page": 27,
+      "expected_phrase": "To make contact with or gain access to Cloud Services"
+    },
+    {
+      "question": "What does service deployment mean in the taxonomy?",
+      "expected_page": 27,
+      "expected_phrase": "All of the activities and organization needed to make a cloud service available"
+    },
+    {
+      "question": "What does integrity mean in information security?",
+      "expected_page": 27,
+      "expected_phrase": "integrity, which means guarding against improper information modification or destruction"
+    },
+    {
+      "question": "How was the NIST reference architecture produced?",
+      "expected_page": 9,
+      "expected_phrase": "the project team developed a strawman model of architectural concepts"
+    },
+    {
+      "question": "Who is the main stakeholder in cloud computing?",
+      "expected_page": 12,
+      "expected_phrase": "The cloud consumer is the principal stakeholder for the cloud computing service"
+    },
+    {
+      "question": "Who typically uses IaaS?",
+      "expected_page": 13,
+      "expected_phrase": "The consumers of IaaS can be system developers, system administrators and IT managers"
+    },
+    {
+      "question": "What does a PaaS provider manage and run for its customers?",
+      "expected_page": 14,
+      "expected_phrase": "such as runtime software execution stack, databases, and other middleware components"
+    },
+    {
+      "question": "What kinds of improvements can a broker add in service intermediation?",
+      "expected_page": 15,
+      "expected_phrase": "managing access to cloud services, identity management, performance reporting, enhanced security"
+    },
+    {
+      "question": "Can IaaS customers choose which operating system to run?",
+      "expected_page": 16,
+      "expected_phrase": "consumers have broad freedom to choose which OS to be hosted"
+    },
+    {
+      "question": "What is the goal of resource abstraction?",
+      "expected_page": 20,
+      "expected_phrase": "The resource abstraction needs to ensure efficient, secure, and reliable usage of the underlying physical resources"
+    },
+    {
+      "question": "What does confidentiality mean in information security?",
+      "expected_page": 27,
+      "expected_phrase": "confidentiality, which means preserving authorized restrictions on access and disclosure"
+    },
+    {
+      "question": "What does availability mean in information security?",
+      "expected_page": 27,
+      "expected_phrase": "availability, which means ensuring timely and reliable access to and use of information"
+    },
+    {
+      "question": "Can an IaaS customer configure host firewalls?",
+      "expected_page": 28,
+      "expected_phrase": "possibly limited control of select networking components (e.g., host firewalls)"
+    },
+    {
+      "question": "What does service consumption mean for a cloud broker?",
+      "expected_page": 28,
+      "expected_phrase": "A Cloud Broker in the act of using a Cloud Service"
+    },
+    {
+      "question": "What is service provision?",
+      "expected_page": 28,
+      "expected_phrase": "A Cloud Broker in the act of providing a Cloud Service"
+    },
+    {
+      "question": "What is a performance audit?",
+      "expected_page": 28,
+      "expected_phrase": "conforms to a set of established performance criteria"
+    },
+    {
+      "question": "What is cloud bursting?",
+      "expected_page": 29,
+      "expected_phrase": "e.g., cloud bursting"
+    },
+    {
+      "question": "In the taxonomy, what does provisioning/configuration mean?",
+      "expected_page": 29,
+      "expected_phrase": "process of preparing and equipping a cloud to allow it to provide (new) services to its users"
+    },
+    {
+      "question": "What is a mobile endpoint?",
+      "expected_page": 29,
+      "expected_phrase": "A physical device, often carried by the user"
+    },
+    {
+      "question": "How is a fixed endpoint different from a mobile one?",
+      "expected_page": 29,
+      "expected_phrase": "A fixed endpoint typically uses one method and protocol to connect to cloud services and applications"
+    },
+    {
+      "question": "What do CRM applications cover?",
+      "expected_page": 31,
+      "expected_phrase": "CRM applications that range from call center applications to sales force automation"
+    },
+    {
+      "question": "What is an ERP system used for?",
+      "expected_page": 31,
+      "expected_phrase": "Integrated computer-based system used to manage internal and external resources"
+    },
+    {
+      "question": "What do document management applications do?",
+      "expected_page": 31,
+      "expected_phrase": "Applications for managing documents, enforcing document production workflows"
+    },
+    {
+      "question": "What do financial applications do as a SaaS example?",
+      "expected_page": 31,
+      "expected_phrase": "Applications for managing financial processes ranging from expense processing and invoicing to tax management"
+    },
+    {
+      "question": "What does social networking software do?",
+      "expected_page": 31,
+      "expected_phrase": "Social software that establishes and maintains a connection among users"
+    },
+    {
+      "question": "What is business intelligence as a PaaS service?",
+      "expected_page": 31,
+      "expected_phrase": "Platforms for the creation of applications such as dashboards, reporting systems, and data analysis"
+    },
+    {
+      "question": "Does PaaS offer only relational databases, or NoSQL too?",
+      "expected_page": 31,
+      "expected_phrase": "Services offering scalable relational database solutions or scalable non-SQL datastores"
+    },
+    {
+      "question": "What do PaaS development and testing platforms offer?",
+      "expected_page": 31,
+      "expected_phrase": "Platforms for the development and testing cycles of application development, which expand and contract as needed"
+    },
+    {
+      "question": "What does a backup and recovery service cover in IaaS?",
+      "expected_page": 31,
+      "expected_phrase": "Services for backup and recovery of file systems and raw data stores on servers and desktop systems"
+    },
+    {
+      "question": "What is the compute service in IaaS?",
+      "expected_page": 31,
+      "expected_phrase": "Server resources for running cloud-based systems that can be dynamically provisioned and configured as needed"
+    },
+    {
+      "question": "What is a CDN used for?",
+      "expected_page": 32,
+      "expected_phrase": "CDNs store content and files to improve the performance and cost of delivering content for web-based systems"
+    },
+    {
+      "question": "What can IaaS storage be used for?",
+      "expected_page": 32,
+      "expected_phrase": "Massively scalable storage capacity that can be used for applications, backups, archival, and file storage"
+    },
+    {
+      "question": "Why would someone use services management tools for cloud infrastructure?",
+      "expected_page": 32,
+      "expected_phrase": "These tools often provide features that cloud providers do not provide"
+    },
+    {
+      "question": "What does SAJACC stand for?",
+      "expected_page": 33,
+      "expected_phrase": "Standards Acceleration to Jumpstart the Adoption of Cloud Computing"
+    },
+    {
+      "question": "Which NIST publication defines cloud computing?",
+      "expected_page": 34,
+      "expected_phrase": "NIST SP 800-145"
+    },
+    {
+      "question": "Which NIST publication covers security and privacy in public cloud computing?",
+      "expected_page": 34,
+      "expected_phrase": "NIST SP 800-144"
+    },
+    {
+      "question": "What is NIST SP 800-146 about?",
+      "expected_page": 34,
+      "expected_phrase": "NIST Cloud Computing Synopsis and Recommendations"
+    },
+    {
+      "question": "Which NIST publication lists recommended security controls for federal systems?",
+      "expected_page": 34,
+      "expected_phrase": "NIST SP 800-53"
+    },
+    {
+      "question": "How does cloud computing help CIOs?",
+      "expected_page": 8,
+      "expected_phrase": "direct their attention to innovative service creation for the customers"
+    },
+    {
+      "question": "Does an SLA only contain the provider's promises?",
+      "expected_page": 12,
+      "expected_phrase": "a set of promises explicitly not made to consumers"
+    },
+    {
+      "question": "How are PaaS customers billed?",
+      "expected_page": 13,
+      "expected_phrase": "database storage and network resources consumed by the PaaS application"
+    },
+    {
+      "question": "What do SaaS collaboration tools let users do?",
+      "expected_page": 31,
+      "expected_phrase": "Tools that allow users to collaborate in workgroups, within enterprises, and across enterprises"
+    },
+    {
+      "question": "Do agencies need to put a clause in cloud contracts?",
+      "expected_page": 15,
+      "expected_phrase": "include a contractual clause enabling third parties to assess security controls of cloud providers"
+    }
+  ]
+}

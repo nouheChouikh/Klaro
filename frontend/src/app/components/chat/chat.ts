@@ -5,12 +5,12 @@ import { FormsModule } from '@angular/forms';
 import { ChatMessage } from '../../models/chat-message';
 import { CourseDocument } from '../../models/course-document';
 import { BackendClient } from '../../services/backend-client';
-import { AnswerBubble } from '../answer-bubble/answer-bubble';
 import { QuestionBubble } from '../question-bubble/question-bubble';
+import { ReplyBubble } from '../reply-bubble/reply-bubble';
 
 @Component({
   // FormsModule gives [(ngModel)] and (ngSubmit). The two bubbles are used in chat.html
-  imports: [FormsModule, QuestionBubble, AnswerBubble],
+  imports: [FormsModule, QuestionBubble, ReplyBubble],
   selector: 'app-chat',
   styleUrl: './chat.css',
   templateUrl: './chat.html',
@@ -30,8 +30,8 @@ export class Chat {
   });
   // The text typed in the box, linked to it by [(ngModel)]
   protected typedQuestion = signal('');
-  // True while the backend answers, so the Send button is disabled
-  protected isWaitingForAnswer = signal(false);
+  // True while we wait for the backend's reply, so the Send button is disabled
+  protected isWaitingForReply = signal(false);
 
   // Runs on Enter or on the Send button
   protected sendQuestion() {
@@ -43,11 +43,11 @@ export class Chat {
       return;
     }
 
-    // Shown right away: no reply and no error yet, so the answer bubble says "Thinking..."
+    // Shown right away: no reply and no error yet, so the reply bubble says "Thinking..."
     const thinkingMessage: ChatMessage = { question: question, reply: null, errorMessage: '' };
     this.messages.update((messages) => [...messages, thinkingMessage]);
     this.typedQuestion.set('');
-    this.isWaitingForAnswer.set(true);
+    this.isWaitingForReply.set(true);
 
     const request = this.backendClient.askQuestion(selectedDocument.id, question);
     // subscribe does not wait: next or error runs later, when the reply arrives
@@ -55,7 +55,7 @@ export class Chat {
       next: (reply) => {
         const answeredMessage: ChatMessage = { question: question, reply: reply, errorMessage: '' };
         this.replaceMessage(thinkingMessage, answeredMessage);
-        this.isWaitingForAnswer.set(false);
+        this.isWaitingForReply.set(false);
       },
       error: (error: HttpErrorResponse) => {
         const errorMessage = this.backendClient.getErrorMessage(error);
@@ -65,7 +65,7 @@ export class Chat {
           errorMessage: errorMessage,
         };
         this.replaceMessage(thinkingMessage, failedMessage);
-        this.isWaitingForAnswer.set(false);
+        this.isWaitingForReply.set(false);
       },
     });
   }

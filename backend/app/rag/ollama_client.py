@@ -5,6 +5,11 @@ import ollama
 EMBEDDING_MODEL = "bge-m3"
 TEXTS_PER_CALL = 32
 ANSWER_MODEL = "llama3.2:3b"
+# How random the model's word choice is. At 0 it always picks its most likely next word,
+# so the same question practically always gets the same answer.
+# Without this setting, Ollama uses 0.8: made for chat, where variety sounds natural.
+# For a course we want the same faithful answer, and an evaluation that does not move by chance
+ANSWER_TEMPERATURE = 0
 
 # The fixed format: Ollama only lets the model write JSON with these two fields
 ANSWER_FORMAT = {
@@ -35,6 +40,11 @@ def embed_texts(texts):
 
 def generate_answer(prompt):
     """Send the prompt to the model and return its answer and the pages it used."""
-    response = ollama.generate(model=ANSWER_MODEL, prompt=prompt, format=ANSWER_FORMAT)
+    response = ollama.generate(
+        model=ANSWER_MODEL,
+        prompt=prompt,
+        format=ANSWER_FORMAT,
+        options={"temperature": ANSWER_TEMPERATURE},
+    )
     # The model writes JSON as text, json.loads turns it into a dictionary
     return json.loads(response["response"])

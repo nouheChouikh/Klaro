@@ -33,6 +33,18 @@ def load_documents(connection):
     return documents
 
 
+def delete_document(connection, document_id):
+    """Delete one document and its chunks. Return False when there was no such document."""
+    # "with connection": both deletions are saved together, or none if an error happens
+    with connection:
+        # The chunks first: they point to the document (REFERENCES), and SQLite refuses
+        # to delete a document that chunks still point to
+        connection.execute("DELETE FROM chunks WHERE document_id = ?", (document_id,))
+        cursor = connection.execute("DELETE FROM documents WHERE id = ?", (document_id,))
+    # rowcount: how many rows the last command deleted, 1 for a document that existed, else 0
+    return cursor.rowcount == 1
+
+
 def load_chunks(connection, document_id):
     """Return the chunks of one document, in course order."""
     rows = connection.execute(

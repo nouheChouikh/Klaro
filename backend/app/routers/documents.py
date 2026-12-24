@@ -4,7 +4,7 @@ from pypdf.errors import PdfReadError
 
 from app.config import DATABASE_PATH, PDF_FOLDER
 from app.database.connection import open_connection
-from app.database.document_queries import load_documents, save_document
+from app.database.document_queries import delete_document, load_documents, save_document
 from app.rag.chunker import make_chunks
 from app.rag.ollama_client import embed_texts
 from app.rag.pdf_reader import read_pages
@@ -59,3 +59,17 @@ def get_document_pdf(document_id: int):
         raise HTTPException(status_code=404, detail=message)
     # media_type tells the browser it is a PDF, so it shows it in its PDF viewer
     return FileResponse(pdf_path, media_type="application/pdf")
+
+
+# status_code=204: "done, nothing to send back"
+@router.delete("/documents/{document_id}", status_code=204)
+def delete_document_and_pdf(document_id: int):
+    """Delete one document everywhere: its row and its chunks in the database, and its PDF file."""
+    connection = open_connection(DATABASE_PATH)
+    was_deleted = delete_document(connection, document_id)
+    connection.close()
+    if not was_deleted:
+        raise HTTPException(status_code=404, detail="This document does not exist.")
+    # missing_ok: a document uploaded before PDFs were kept has no file, and that is fine
+    pdf_path = PDF_FOLDER / f"{document_id}.pdf"
+    pdf_path.unlink(missing_ok=True)

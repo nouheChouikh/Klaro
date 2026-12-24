@@ -26,6 +26,11 @@ export class BackendClient {
     return this.http.post<CourseDocument>(`${BACKEND_URL}/documents`, form);
   }
 
+  // The address of a document's PDF. Not a request: the iframe loads it by itself
+  getPdfUrl(documentId: number) {
+    return `${BACKEND_URL}/documents/${documentId}/pdf`;
+  }
+
   // Prepare the request POST /questions
   // The two names must match QuestionRequest in FastAPI: document_id and question
   askQuestion(documentId: number, question: string) {

@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.config import DATABASE_PATH, FRONTEND_URL
+from app.config import DATABASE_PATH, FRONTEND_URL, PDF_FOLDER
 from app.database.connection import open_connection
 from app.database.tables import create_tables
 from app.routers import documents, questions
@@ -16,6 +16,8 @@ async def lifespan(app):
     # Before yield: runs once, when the server starts
     # SQLite creates the database file, but not its folder
     DATABASE_PATH.parent.mkdir(exist_ok=True)
+    # The folder of the uploaded PDFs, inside data/
+    PDF_FOLDER.mkdir(exist_ok=True)
     connection = open_connection(DATABASE_PATH)
     create_tables(connection)
     connection.close()

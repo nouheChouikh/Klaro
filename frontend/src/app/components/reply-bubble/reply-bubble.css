@@ -3,12 +3,21 @@
   display: block;
 }
 
+/* A card that looks slightly raised */
 .bubble {
-  max-width: 85%; /* replies are longer than questions, so they get more width */
+  width: fit-content; /* only as wide as what it holds... */
+  max-width: 85%; /* ...up to 85%: replies are longer than questions, so they get more width */
   margin: 8px 0;
-  padding: 10px 14px;
-  border: 1px solid #e0e0e0;
-  border-radius: 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--color-border);
+  /* The four corners, clockwise from the top left. The bottom left is less rounded,
+     so the bubble points to the left, where the replies are */
+  border-radius: 16px 16px 16px 4px;
+  background-color: var(--color-background);
+  /* A faint shadow 1px below the card, blurred over 3px. Its colour is a dark blue-grey,
+     only 8% visible. Used only here, so not one of the variables in styles.css */
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  line-height: 1.5; /* lines 1.5 times as tall as the text, easier to read */
   overflow-wrap: anywhere; /* a very long word goes to the next line */
 }
 
@@ -21,16 +30,68 @@ p {
   white-space: pre-line; /* keep the line breaks the LLM writes */
 }
 
+/* "Pages" and its tags on one line, 6px apart */
 .pages {
-  margin-top: 8px;
-  font-size: 14px;
-  color: #666666;
+  display: flex;
+  flex-wrap: wrap; /* if there are many tags, the extra ones go to the next line */
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
 }
 
+/* One cited page: a small pill on the second background */
+.page-tag {
+  padding: 2px 10px;
+  border-radius: 999px; /* far more than its height, so both ends are fully round */
+  background-color: var(--color-background-secondary);
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+/* The three dots side by side, 5px apart */
 .thinking {
-  color: #666666;
+  display: flex;
+  gap: 5px;
+  padding: 6px 2px;
+}
+
+/* One dot: a small grey circle that plays the "pulse" animation below,
+   once every 1.2 seconds, starting and ending smoothly, forever */
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-text-secondary);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+/* The 2nd and the 3rd dot start a little later, so the dots pulse one after the other */
+.dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* One pulse, in steps of its 1.2 seconds: small and faint at the start (0%),
+   full size and solid at 40%, small and faint again from 80% to the end (100%) */
+@keyframes pulse {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.8); /* 80% of its size */
+  }
+
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .error {
-  color: #c62828;
+  color: var(--color-error);
 }

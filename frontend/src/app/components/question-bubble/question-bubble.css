@@ -7,8 +7,12 @@
 .bubble {
   max-width: 70%; /* a long question goes to the next line instead of taking all the width */
   margin: 8px 0;
-  padding: 10px 14px;
-  border-radius: 16px;
-  background-color: #ececec;
+  padding: 10px 16px;
+  /* The four corners, clockwise from the top left. The bottom right is less rounded,
+     so the bubble points to the right, where your questions are */
+  border-radius: 16px 16px 4px 16px;
+  background-color: var(--color-brand);
+  color: white;
+  line-height: 1.45; /* lines a little taller than the text, easier to read */
   overflow-wrap: anywhere; /* a very long word goes to the next line */
 }

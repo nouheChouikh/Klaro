@@ -26,6 +26,12 @@ export class BackendClient {
     return this.http.post<CourseDocument>(`${BACKEND_URL}/documents`, form);
   }
 
+  // Prepare the request DELETE /documents/3: the backend deletes the document everywhere
+  // void: the backend sends nothing back (204)
+  deleteDocument(documentId: number) {
+    return this.http.delete<void>(`${BACKEND_URL}/documents/${documentId}`);
+  }
+
   // The address of a document's PDF. Not a request: the iframe loads it by itself
   getPdfUrl(documentId: number) {
     return `${BACKEND_URL}/documents/${documentId}/pdf`;

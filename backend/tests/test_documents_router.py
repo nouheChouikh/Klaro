@@ -4,6 +4,7 @@ from fastapi.testclient import TestClient
 from pypdf import PdfWriter
 
 from app.database.connection import open_connection
+from app.database.document_queries import load_chunks
 from app.database.tables import create_tables
 from app.main import app
 from app.routers import documents
@@ -136,3 +137,53 @@ def test_a_missing_pdf_gives_a_clear_message(monkeypatch, tmp_path):
     # Check: refused with a clear message
     assert response.status_code == 404
     assert response.json() == {"detail": "The PDF of this document was not saved. Upload it again."}
+
+
+def test_a_deleted_document_is_removed_everywhere(monkeypatch, tmp_path):
+    # Prepare: a new database and an empty PDF folder, in a temporary folder
+    database_path = tmp_path / "klaro.db"
+    connection = open_connection(database_path)
+    create_tables(connection)
+    connection.close()
+    pdf_folder = tmp_path / "pdfs"
+    pdf_folder.mkdir()
+
+    # Prepare: a fake embed_texts that returns one invented embedding per text
+    def fake_embed_texts(texts):
+        return [[0.1, 0.2] for text in texts]
+
+    # Prepare: make documents.py use the temporary database and PDF folder, and the two fakes
+    monkeypatch.setattr(documents, "DATABASE_PATH", database_path)
+    monkeypatch.setattr(documents, "PDF_FOLDER", pdf_folder)
+    monkeypatch.setattr(documents, "read_pages", fake_read_pages)
+    monkeypatch.setattr(documents, "embed_texts", fake_embed_texts)
+
+    # Prepare: upload one document, so there is something to delete
+    client.post("/documents", files={"pdf": ("course.pdf", b"any content")})
+
+    # Code to test: delete document 1
+    response = client.delete("/documents/1")
+
+    # Check: deleted, and gone from the list, from the chunks and from the PDF folder
+    assert response.status_code == 204
+    assert client.get("/documents").json() == []
+    connection = open_connection(database_path)
+    assert load_chunks(connection, 1) == []
+    connection.close()
+    assert not (pdf_folder / "1.pdf").exists()
+
+
+def test_deleting_a_document_that_does_not_exist_gives_a_clear_message(monkeypatch, tmp_path):
+    # Prepare: a new database with empty tables, in a temporary folder
+    database_path = tmp_path / "klaro.db"
+    connection = open_connection(database_path)
+    create_tables(connection)
+    connection.close()
+    monkeypatch.setattr(documents, "DATABASE_PATH", database_path)
+
+    # Code to test: delete document 3, which was never uploaded
+    response = client.delete("/documents/3")
+
+    # Check: refused with a clear message
+    assert response.status_code == 404
+    assert response.json() == {"detail": "This document does not exist."}

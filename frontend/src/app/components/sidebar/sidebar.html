@@ -29,15 +29,34 @@
 
 <ul>
   @for (document of documents(); track document.id) {
-    <li>
+    <!-- One row: the document's name, and its x on the right -->
+    <li class="document-row" [class.selected]="isSelected(document)">
       <!-- A button, so it also works with the keyboard. A click sends the document up to App -->
+      <button type="button" class="document" (click)="documentSelected.emit(document)">
+        {{ document.name }}
+      </button>
+      <!-- The x: deletes the document after asking. aria-label: a screen reader says which document -->
       <button
         type="button"
-        class="document"
-        [class.selected]="isSelected(document)"
-        (click)="documentSelected.emit(document)"
+        class="delete-button"
+        title="Delete"
+        [attr.aria-label]="'Delete ' + document.name"
+        (click)="deleteDocument(document)"
       >
-        {{ document.name }}
+        <!-- The "close" icon of Google's Material Symbols Outlined (github.com/google/material-design-icons),
+             Apache License 2.0. Google's drawing unchanged, shown at 20px, plus fill and aria-hidden like the gear -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          height="20"
+          viewBox="0 -960 960 960"
+          width="20"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+          />
+        </svg>
       </button>
     </li>
   }

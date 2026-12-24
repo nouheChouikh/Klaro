@@ -32,7 +32,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[FRONTEND_URL],
     # Also answers the browser's "may I?" (preflight) before the page sends JSON
-    allow_methods=["GET", "POST"],  # the kinds of requests the page sends
+    allow_methods=["GET", "POST", "DELETE"],  # the kinds of requests the page sends
     allow_headers=["Content-Type"],  # the line that says "this body is JSON"
 )
 # Add the endpoints written in the routers folder

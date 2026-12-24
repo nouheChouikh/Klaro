@@ -16,8 +16,8 @@ Built from scratch with FastAPI, SQLite, Ollama and Angular, and measured on a 1
 
 </div>
 
-<!-- Screenshot: Klaro with the NIST PDF, a reply with its page tags, and the PDF on the right -->
-![Klaro: a question, its reply with the cited pages, and the PDF next to the chat](docs/screenshot.png)
+<img width="1917" height="866" alt="image" src="https://github.com/user-attachments/assets/fa6ad320-e2a4-4779-b1ea-550ecae388f2" />
+
 
 ## Highlights
 

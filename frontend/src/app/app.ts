@@ -1,12 +1,13 @@
 import { Component, signal } from '@angular/core';
 
 import { Chat } from './components/chat/chat';
+import { PdfViewer } from './components/pdf-viewer/pdf-viewer';
 import { Settings } from './components/settings/settings';
 import { Sidebar } from './components/sidebar/sidebar';
 import { CourseDocument } from './models/course-document';
 
 @Component({
-  imports: [Sidebar, Chat, Settings],
+  imports: [Sidebar, Chat, Settings, PdfViewer],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

@@ -11,4 +11,8 @@
   <app-settings />
 } @else {
   <app-chat [selectedDocument]="selectedDocument()" />
+  <!-- The selected document's PDF, next to the chat. "as document": never null inside -->
+  @if (selectedDocument(); as document) {
+    <app-pdf-viewer [selectedDocument]="document" />
+  }
 }

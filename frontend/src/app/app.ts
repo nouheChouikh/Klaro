@@ -29,4 +29,13 @@ export class App {
     this.selectedDocument.set(document);
     this.isSettingsOpen.set(false);
   }
+
+  // A document was deleted: if it was the selected one, nothing stays selected,
+  // so its chat and its PDF go away. Another selected document stays as it is
+  protected unselectDeletedDocument(deletedDocument: CourseDocument) {
+    const selectedDocument = this.selectedDocument();
+    if (selectedDocument !== null && selectedDocument.id === deletedDocument.id) {
+      this.selectedDocument.set(null);
+    }
+  }
 }

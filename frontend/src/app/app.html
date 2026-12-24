@@ -3,6 +3,7 @@
   [selectedDocument]="selectedDocument()"
   (documentSelected)="selectDocument($event)"
   (settingsOpened)="openSettings()"
+  (documentDeleted)="unselectDeletedDocument($event)"
 />
 
 <!-- The right side: the settings after a click on the gear, otherwise the chat.

@@ -17,6 +17,8 @@ export class Sidebar implements OnInit {
   documentSelected = output<CourseDocument>();
   // Sent up to App when the gear is clicked. void: it carries no value, the click is the whole message
   settingsOpened = output<void>();
+  // Sent up to App once the backend has deleted a document, so App can unselect it
+  documentDeleted = output<CourseDocument>();
   // Given back by App (single source of truth): the selected document, so its name is painted grey. null = none yet
   selectedDocument = input<CourseDocument | null>(null);
 
@@ -67,6 +69,32 @@ export class Sidebar implements OnInit {
       error: (error: HttpErrorResponse) => {
         this.errorMessage.set(this.backendClient.getErrorMessage(error));
         this.isUploading.set(false);
+      },
+    });
+  }
+
+  // Runs when the x of a document is clicked
+  protected deleteDocument(document: CourseDocument) {
+    // confirm: the browser's own box with OK and Cancel. It gives false when Cancel is clicked
+    const isConfirmed = confirm(`Delete "${document.name}"? Its text and its PDF will be removed.`);
+    if (!isConfirmed) {
+      return;
+    }
+
+    this.errorMessage.set('');
+    const request = this.backendClient.deleteDocument(document.id);
+    request.subscribe({
+      // The backend deleted it: a new list without it, then App is told
+      next: () => {
+        // filter keeps the documents for which the test is true, like [d for d in documents if ...] in Python
+        this.documents.update((documents) =>
+          documents.filter((listedDocument) => listedDocument.id !== document.id),
+        );
+        this.documentDeleted.emit(document);
+      },
+      // The document was already gone, or the backend could not be reached
+      error: (error: HttpErrorResponse) => {
+        this.errorMessage.set(this.backendClient.getErrorMessage(error));
       },
     });
   }

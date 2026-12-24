@@ -82,11 +82,26 @@ ul {
   list-style: none;
 }
 
-/* One document name: the whole width of the sidebar, the text on the left */
-.document {
-  width: 100%;
-  padding: 8px 12px; /* 8px above and below, 12px left and right */
+/* One row: the document's name, then its x, on one line. The row carries the highlight */
+.document-row {
+  display: flex;
+  align-items: center;
   border-radius: 8px;
+}
+
+.document-row:hover {
+  background-color: var(--color-background-hover);
+}
+
+/* The selected document. After .document-row:hover, so it stays darker under the mouse too */
+.document-row.selected {
+  background-color: var(--color-background-selected);
+}
+
+/* The document's name: all the row's width the x leaves, the text on the left */
+.document {
+  flex: 1;
+  padding: 8px 12px; /* 8px above and below, 12px left and right */
   background-color: transparent;
   color: inherit; /* a button does not use the page's text colour by default */
   font-size: 14px;
@@ -94,13 +109,26 @@ ul {
   overflow-wrap: anywhere; /* a very long file name goes to the next line */
 }
 
-.document:hover {
-  background-color: var(--color-background-hover);
+/* The x: hidden until the mouse is on its row, or the keyboard is in it.
+   hidden keeps its place, so the name does not move when it appears */
+.delete-button {
+  display: flex; /* the drawing sits exactly inside, with no empty line space under it */
+  visibility: hidden;
+  margin-right: 4px;
+  padding: 4px;
+  border-radius: 6px;
+  background-color: transparent;
+  color: var(--color-text-secondary);
 }
 
-/* The selected document. After .document:hover, so it stays darker under the mouse too */
-.document.selected {
-  background-color: var(--color-background-selected);
+.document-row:hover .delete-button,
+.document-row:focus-within .delete-button {
+  visibility: visible;
+}
+
+/* Red under the mouse: it deletes */
+.delete-button:hover {
+  color: var(--color-error);
 }
 
 /* The gear: grey, with no background until the mouse is on it */

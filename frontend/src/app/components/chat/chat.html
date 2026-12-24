@@ -24,5 +24,11 @@
     <button type="submit" [disabled]="isWaitingForReply()">Send</button>
   </form>
 } @else {
-  <p class="hint">Choose a document in the sidebar.</p>
+  <!-- Before a document is chosen: what Klaro does, in the middle of the chat -->
+  <div class="welcome">
+    <p class="welcome-title">Klaro</p>
+    <p>Ask questions about your course or any PDF.</p>
+    <p>Each reply lists the pages it cites, so you can check them.</p>
+    <p class="hint">Choose a document on the left, or upload a PDF with +.</p>
+  </div>
 }

@@ -1,11 +1,12 @@
 import { Component, signal } from '@angular/core';
 
 import { Chat } from './components/chat/chat';
+import { Settings } from './components/settings/settings';
 import { Sidebar } from './components/sidebar/sidebar';
 import { CourseDocument } from './models/course-document';
 
 @Component({
-  imports: [Sidebar, Chat],
+  imports: [Sidebar, Chat, Settings],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -13,4 +14,18 @@ import { CourseDocument } from './models/course-document';
 export class App {
   // The single source of truth: the document selected in the sidebar. null = none yet
   protected selectedDocument = signal<CourseDocument | null>(null);
+  // True while the settings take the chat's place
+  protected isSettingsOpen = signal(false);
+
+  // The gear was clicked: no document stays selected, and the settings replace the chat
+  protected openSettings() {
+    this.selectedDocument.set(null);
+    this.isSettingsOpen.set(true);
+  }
+
+  // A document was clicked: it becomes the selected one, and the chat comes back
+  protected selectDocument(document: CourseDocument) {
+    this.selectedDocument.set(document);
+    this.isSettingsOpen.set(false);
+  }
 }

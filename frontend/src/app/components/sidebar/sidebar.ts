@@ -15,6 +15,8 @@ export class Sidebar implements OnInit {
   // No "private" or "protected": the parent (App) must reach the output and the input
   // Sent up to App when a document name is clicked
   documentSelected = output<CourseDocument>();
+  // Sent up to App when the gear is clicked. void: it carries no value, the click is the whole message
+  settingsOpened = output<void>();
   // Given back by App (single source of truth): the selected document, so its name is painted grey. null = none yet
   selectedDocument = input<CourseDocument | null>(null);
 

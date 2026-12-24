@@ -1,6 +1,14 @@
-<!-- The sidebar sends up the clicked document. App keeps it and gives it to both children -->
+<!-- The sidebar sends up the clicked document, or the click on the gear. App decides what to show -->
 <app-sidebar
   [selectedDocument]="selectedDocument()"
-  (documentSelected)="selectedDocument.set($event)"
+  (documentSelected)="selectDocument($event)"
+  (settingsOpened)="openSettings()"
 />
-<app-chat [selectedDocument]="selectedDocument()" />
+
+<!-- The right side: the settings after a click on the gear, otherwise the chat.
+     @if removes the chat while the settings are shown, so its conversation is cleared -->
+@if (isSettingsOpen()) {
+  <app-settings />
+} @else {
+  <app-chat [selectedDocument]="selectedDocument()" />
+}

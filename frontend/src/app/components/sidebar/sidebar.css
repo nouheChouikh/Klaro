@@ -1,11 +1,21 @@
-/* :host is the sidebar itself: <app-sidebar> */
+/* :host is the sidebar itself: <app-sidebar>.
+   A column: the name, the title and +, the documents, the gear at the bottom */
 :host {
-  display: block;
+  display: flex;
+  flex-direction: column;
   box-sizing: border-box; /* the padding is counted inside the width and height */
   width: 260px;
   height: 100vh; /* the full height of the window */
-  padding: 16px;
-  background-color: #f3f3f3;
+  padding: 20px 16px; /* 20px above and below, 16px left and right */
+  background-color: var(--color-background-secondary);
+  border-right: 1px solid var(--color-border); /* a thin line between the sidebar and the chat */
+}
+
+/* The app's name */
+h1 {
+  margin: 0 0 24px; /* no space above, 24px below */
+  font-size: 22px;
+  color: var(--color-brand);
 }
 
 /* The title on the left, the + button on the right */
@@ -13,34 +23,60 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-bottom: 8px;
 }
 
-/* All the buttons of the sidebar: no border, no background, grey when the mouse is on them */
+/* "Documents": a small grey label rather than a big title */
+h2 {
+  margin: 0;
+  font-size: 12px;
+  text-transform: uppercase; /* shown in capitals, the HTML still says "Documents" */
+  letter-spacing: 0.06em; /* a little space between the letters, easier to read in capitals */
+  color: var(--color-text-secondary);
+}
+
+/* All the buttons of the sidebar: no border, the page's font, the hand cursor */
 button {
   border: none;
-  border-radius: 8px;
-  background-color: transparent;
   font: inherit; /* a button does not use the page's font by default */
   cursor: pointer; /* the hand cursor */
 }
 
-button:hover {
-  background-color: #e0e0e0;
+/* The + button: only the sign, grey like the gear */
+.upload-button {
+  width: 28px;
+  height: 28px;
+  padding: 0 0 4px;
+  border-radius: 8px;
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  font-size: 20px;
+  line-height: 1;
 }
 
-/* The + button: a simple square */
-.upload-button {
-  width: 32px;
-  height: 32px;
-  font-size: 20px;
+.upload-button:hover {
+  background-color: var(--color-background-hover);
+  color: var(--color-text);
+}
+
+/* Faded while a PDF is read, because it cannot be clicked then.
+   After :hover, so it does not change under the mouse */
+.upload-button:disabled {
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .error {
-  color: #c62828;
+  color: var(--color-error);
 }
 
-/* Remove the bullet points and the space the browser adds to a list */
+/* The documents: all the height the column leaves, and a scroll bar when there are many,
+   so the gear stays at the bottom of the window. No bullet points, no browser spacing */
 ul {
+  flex: 1;
+  overflow-y: auto;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -49,12 +85,36 @@ ul {
 /* One document name: the whole width of the sidebar, the text on the left */
 .document {
   width: 100%;
-  padding: 8px;
+  padding: 8px 12px; /* 8px above and below, 12px left and right */
+  border-radius: 8px;
+  background-color: transparent;
+  color: inherit; /* a button does not use the page's text colour by default */
+  font-size: 14px;
   text-align: left;
   overflow-wrap: anywhere; /* a very long file name goes to the next line */
 }
 
-/* The selected document. After button:hover, so it stays darker under the mouse too */
+.document:hover {
+  background-color: var(--color-background-hover);
+}
+
+/* The selected document. After .document:hover, so it stays darker under the mouse too */
 .document.selected {
-  background-color: #d6d6d6;
+  background-color: var(--color-background-selected);
+}
+
+/* The gear: grey, with no background until the mouse is on it */
+.settings-button {
+  align-self: flex-start; /* in a column, a button would stretch to the full width */
+  display: flex; /* the drawing sits exactly inside, with no empty line space under it */
+  margin-top: 8px;
+  padding: 6px;
+  border-radius: 8px;
+  background-color: transparent;
+  color: var(--color-text-secondary); /* the drawing's colour, through fill="currentColor" */
+}
+
+.settings-button:hover {
+  background-color: var(--color-background-hover);
+  color: var(--color-text);
 }

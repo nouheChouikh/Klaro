@@ -1,0 +1,50 @@
+/* :host is the settings page itself: <app-settings>. It takes the chat's place, with the same space around */
+:host {
+  display: block;
+  flex: 1; /* take all the width the sidebar leaves */
+  box-sizing: border-box; /* the padding is counted inside the height */
+  height: 100vh;
+  padding: 20px 32px;
+}
+
+/* "Settings": the same look as the chat's title, with a thin line under it */
+h2 {
+  margin: 0;
+  padding-bottom: 14px;
+  font-size: 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* The name of one setting: a small grey label, like "Documents" in the sidebar */
+h3 {
+  margin: 20px 0 8px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-secondary);
+}
+
+/* The theme buttons side by side */
+.theme-choices {
+  display: flex;
+  gap: 8px;
+}
+
+.theme-choice {
+  padding: 8px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: transparent;
+  color: inherit; /* a button does not use the page's text colour by default */
+  font: inherit; /* nor its font */
+  cursor: pointer;
+}
+
+.theme-choice:hover {
+  background-color: var(--color-background-hover);
+}
+
+/* The theme in use. After :hover, so it stays darker under the mouse too */
+.theme-choice.selected {
+  background-color: var(--color-background-selected);
+}

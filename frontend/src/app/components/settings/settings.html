@@ -1,0 +1,21 @@
+<h2>Settings</h2>
+
+<!-- One setting for now: the colours of the whole app -->
+<section>
+  <h3>Theme</h3>
+  <div class="theme-choices">
+    <!-- track choice.name: each theme has its own name.
+         aria-pressed: a screen reader says which button is on -->
+    @for (choice of themeChoices; track choice.name) {
+      <button
+        type="button"
+        class="theme-choice"
+        [class.selected]="themeSwitcher.currentTheme() === choice.name"
+        [attr.aria-pressed]="themeSwitcher.currentTheme() === choice.name"
+        (click)="themeSwitcher.chooseTheme(choice.name)"
+      >
+        {{ choice.label }}
+      </button>
+    }
+  </div>
+</section>

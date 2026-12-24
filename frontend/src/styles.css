@@ -1,5 +1,63 @@
 /* The CSS for the whole page. Each component also has its own CSS file */
+
+/* The app's colours, written once here and used by every component with var(), for example:
+   background-color: var(--color-brand);
+   Each name says the colour's role, not which component uses it.
+   :root is the page's top element (<html>), so every element on the page can read them.
+   These are the blue theme's colours, the default */
+:root {
+  /* Backgrounds: the main one, a second one (the sidebar, the page tags),
+     an item under the mouse, a selected item */
+  --color-background: #ffffff;
+  --color-background-secondary: #f2f6f7;
+  --color-background-hover: #e6edef;
+  --color-background-selected: #d8e3e6;
+
+  /* Thin lines */
+  --color-border: #dde6e8;
+
+  /* Text: the main one, then the one for what matters less (labels, hints) */
+  --color-text: #1e293b;
+  --color-text-secondary: #5b6b80;
+
+  /* The brand colour: the name Klaro, the question bubbles, the buttons.
+     Dark enough for white text on it */
+  --color-brand: #15616d;
+
+  /* Error messages */
+  --color-error: #c62828;
+}
+
+/* The other themes: the same names with other values. Each block applies only when
+   <html> carries its name, for example <html data-theme="dark">, and then wins over the blue above */
+:root[data-theme='dark'] {
+  color-scheme: dark; /* the browser draws its own parts dark too: scroll bars, placeholder text */
+  --color-background: #161718;
+  --color-background-secondary: #18191b;
+  --color-background-hover: #232427;
+  --color-background-selected: #37383c;
+  --color-border: #28292c;
+  --color-text: #d4d4d4;
+  --color-text-secondary: #9d9d9d;
+  --color-brand: #588153f1; /* green : shows on the dark greys and keeps white text readable */
+  --color-error: #f87171; /* a lighter red, readable on the dark backgrounds */
+}
+
+:root[data-theme='warm'] {
+  --color-background: #fffcf7;
+  --color-background-secondary: #f7f1e8;
+  --color-background-hover: #efe6da;
+  --color-background-selected: #e5d8c7;
+  --color-border: #eadfd0;
+  --color-text: #2b2118;
+  --color-text-secondary: #75614f;
+  --color-brand: #a64b2a;
+  --color-error: #c62828;
+}
+
 body {
   margin: 0; /* the browser adds 8px by default */
   font-family: system-ui, sans-serif; /* the computer's own font */
+  background-color: var(--color-background); /* without it, the page stays the browser's white */
+  color: var(--color-text);
 }

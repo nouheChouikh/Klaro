@@ -1,7 +1,8 @@
 from fastapi import APIRouter, HTTPException, UploadFile
+from fastapi.responses import FileResponse
 from pypdf.errors import PdfReadError
 
-from app.config import DATABASE_PATH
+from app.config import DATABASE_PATH, PDF_FOLDER
 from app.database.connection import open_connection
 from app.database.document_queries import load_documents, save_document
 from app.rag.chunker import make_chunks
@@ -30,6 +31,11 @@ def upload_document(pdf: UploadFile):
     connection = open_connection(DATABASE_PATH)
     document_id = save_document(connection, pdf.filename, chunks, embeddings)
     connection.close()
+    # Keep the PDF itself too, so the page can show it. pypdf read the file to its end:
+    # seek(0) goes back to its start, otherwise read() would give nothing
+    pdf.file.seek(0)
+    pdf_path = PDF_FOLDER / f"{document_id}.pdf"
+    pdf_path.write_bytes(pdf.file.read())
     return {"id": document_id, "name": pdf.filename}
 
 
@@ -40,3 +46,16 @@ def list_documents():
     documents = load_documents(connection)
     connection.close()
     return documents
+
+
+@router.get("/documents/{document_id}/pdf")
+def get_document_pdf(document_id: int):
+    """Send the PDF of one document, for the viewer next to the chat."""
+    # document_id: int, so FastAPI refuses anything that is not a number (like "../klaro")
+    pdf_path = PDF_FOLDER / f"{document_id}.pdf"
+    # No file: a document uploaded before PDFs were kept, or an id that does not exist
+    if not pdf_path.exists():
+        message = "The PDF of this document was not saved. Upload it again."
+        raise HTTPException(status_code=404, detail=message)
+    # media_type tells the browser it is a PDF, so it shows it in its PDF viewer
+    return FileResponse(pdf_path, media_type="application/pdf")

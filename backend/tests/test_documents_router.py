@@ -31,8 +31,13 @@ def test_an_uploaded_document_is_saved_and_appears_in_the_list(monkeypatch, tmp_
     def fake_embed_texts(texts):
         return [[0.1, 0.2] for text in texts]
 
-    # Prepare: make documents.py use the temporary database and the two fakes
+    # Prepare: an empty folder for the PDFs, in the temporary folder
+    pdf_folder = tmp_path / "pdfs"
+    pdf_folder.mkdir()
+
+    # Prepare: make documents.py use the temporary database and PDF folder, and the two fakes
     monkeypatch.setattr(documents, "DATABASE_PATH", database_path)
+    monkeypatch.setattr(documents, "PDF_FOLDER", pdf_folder)
     monkeypatch.setattr(documents, "read_pages", fake_read_pages)
     monkeypatch.setattr(documents, "embed_texts", fake_embed_texts)
 
@@ -44,6 +49,8 @@ def test_an_uploaded_document_is_saved_and_appears_in_the_list(monkeypatch, tmp_
     assert upload_response.status_code == 200
     assert upload_response.json() == {"id": 1, "name": "course.pdf"}
     assert list_response.json() == [{"id": 1, "name": "course.pdf"}]
+    # Check: the PDF itself was kept, under the document's id, with all its bytes
+    assert (pdf_folder / "1.pdf").read_bytes() == b"any content"
 
 
 def test_a_file_that_is_not_a_pdf_is_refused():
@@ -102,3 +109,30 @@ def test_database_error_gives_a_clear_message(monkeypatch, tmp_path):
     # Check: the reason is in the message
     assert response.status_code == 500
     assert response.json() == {"detail": "Database error: unable to open database file"}
+
+
+def test_a_saved_pdf_is_sent_back(monkeypatch, tmp_path):
+    # Prepare: the saved PDF of document 3, in a temporary folder
+    pdf_content = b"%PDF- any content"
+    (tmp_path / "3.pdf").write_bytes(pdf_content)
+    monkeypatch.setattr(documents, "PDF_FOLDER", tmp_path)
+
+    # Code to test: ask for the PDF of document 3
+    response = client.get("/documents/3/pdf")
+
+    # Check: the same bytes, sent as a PDF, so the browser shows it in its viewer
+    assert response.status_code == 200
+    assert response.headers["content-type"] == "application/pdf"
+    assert response.content == pdf_content
+
+
+def test_a_missing_pdf_gives_a_clear_message(monkeypatch, tmp_path):
+    # Prepare: an empty temporary folder, so no PDF was saved
+    monkeypatch.setattr(documents, "PDF_FOLDER", tmp_path)
+
+    # Code to test: ask for the PDF of document 3
+    response = client.get("/documents/3/pdf")
+
+    # Check: refused with a clear message
+    assert response.status_code == 404
+    assert response.json() == {"detail": "The PDF of this document was not saved. Upload it again."}

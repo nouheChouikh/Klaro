@@ -28,8 +28,36 @@
   --color-error: #c62828;
 }
 
+/* The other themes: the same names with other values. Each block applies only when
+   <html> carries its name, for example <html data-theme="dark">, and then wins over the blue above */
+:root[data-theme='dark'] {
+  color-scheme: dark; /* the browser draws its own parts dark too: scroll bars, placeholder text */
+  --color-background: #161718;
+  --color-background-secondary: #18191b;
+  --color-background-hover: #232427;
+  --color-background-selected: #37383c;
+  --color-border: #28292c;
+  --color-text: #d4d4d4;
+  --color-text-secondary: #9d9d9d;
+  --color-brand: #588153f1; /* green : shows on the dark greys and keeps white text readable */
+  --color-error: #f87171; /* a lighter red, readable on the dark backgrounds */
+}
+
+:root[data-theme='warm'] {
+  --color-background: #fffcf7;
+  --color-background-secondary: #f7f1e8;
+  --color-background-hover: #efe6da;
+  --color-background-selected: #e5d8c7;
+  --color-border: #eadfd0;
+  --color-text: #2b2118;
+  --color-text-secondary: #75614f;
+  --color-brand: #a64b2a;
+  --color-error: #c62828;
+}
+
 body {
   margin: 0; /* the browser adds 8px by default */
   font-family: system-ui, sans-serif; /* the computer's own font */
+  background-color: var(--color-background); /* without it, the page stays the browser's white */
   color: var(--color-text);
 }

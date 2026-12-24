@@ -1,6 +1,8 @@
-/* :host is the sidebar itself: <app-sidebar> */
+/* :host is the sidebar itself: <app-sidebar>.
+   A column: the name, the title and +, the documents, the gear at the bottom */
 :host {
-  display: block;
+  display: flex;
+  flex-direction: column;
   box-sizing: border-box; /* the padding is counted inside the width and height */
   width: 260px;
   height: 100vh; /* the full height of the window */
@@ -40,26 +42,28 @@ button {
   cursor: pointer; /* the hand cursor */
 }
 
-/* The + button: a circle in the brand colour */
+/* The + button: only the sign, grey like the gear */
 .upload-button {
   width: 28px;
   height: 28px;
-  padding: 0; /* the browser's own padding would push the + off centre */
-  border-radius: 50%; /* rounded by half its width: a circle */
-  background-color: var(--color-brand);
-  color: white;
-  font-size: 18px;
-  line-height: 1; /* the line is only as tall as the +, so the + sits in the middle */
+  padding: 0 0 4px;
+  border-radius: 8px;
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  font-size: 20px;
+  line-height: 1;
 }
 
 .upload-button:hover {
-  filter: brightness(0.9); /* drawn 10% darker */
+  background-color: var(--color-background-hover);
+  color: var(--color-text);
 }
 
 /* Faded while a PDF is read, because it cannot be clicked then.
-   After :hover, so it does not get darker under the mouse */
+   After :hover, so it does not change under the mouse */
 .upload-button:disabled {
-  filter: none;
+  background-color: transparent;
+  color: var(--color-text-secondary);
   opacity: 0.45;
   cursor: not-allowed;
 }
@@ -68,8 +72,11 @@ button {
   color: var(--color-error);
 }
 
-/* Remove the bullet points and the space the browser adds to a list */
+/* The documents: all the height the column leaves, and a scroll bar when there are many,
+   so the gear stays at the bottom of the window. No bullet points, no browser spacing */
 ul {
+  flex: 1;
+  overflow-y: auto;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -94,4 +101,20 @@ ul {
 /* The selected document. After .document:hover, so it stays darker under the mouse too */
 .document.selected {
   background-color: var(--color-background-selected);
+}
+
+/* The gear: grey, with no background until the mouse is on it */
+.settings-button {
+  align-self: flex-start; /* in a column, a button would stretch to the full width */
+  display: flex; /* the drawing sits exactly inside, with no empty line space under it */
+  margin-top: 8px;
+  padding: 6px;
+  border-radius: 8px;
+  background-color: transparent;
+  color: var(--color-text-secondary); /* the drawing's colour, through fill="currentColor" */
+}
+
+.settings-button:hover {
+  background-color: var(--color-background-hover);
+  color: var(--color-text);
 }

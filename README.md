@@ -147,7 +147,7 @@ The full method, the meaning of each score, why other scores (recall, MRR, preci
 | Search | **NumPy** | The dot products between the question and the chunks. |
 | Models | **Ollama**, with **bge-m3** (embeddings) and **llama3.2:3b** (LLM) | Both run locally. bge-m3 is multilingual. llama3.2:3b is small enough for a laptop: on a 4 GB GPU, 26 of its 29 layers run on the GPU. |
 | Frontend | **Angular 22** with signals, plain CSS | Components, signals for the state, and no UI library. |
-| Tests | **pytest**, GitHub Actions | The backend tests run on every pull request to `main`. |
+| Tests and CI | **pytest**, GitHub Actions | The backend tests and the frontend build run on every pull request to `main`. |
 
 ## Getting started
 
@@ -208,9 +208,11 @@ cd backend
 .venv\Scripts\python.exe -m pytest
 ```
 
-The 24 tests cover the PDF reader, the chunker, the database, the search, the prompt, the endpoints and the two evaluation checks. They replace Ollama and the real database with fakes and temporary files, so they run anywhere, in about 2 seconds. GitHub Actions runs them on every pull request to `main`.
+The 24 tests cover the PDF reader, the chunker, the database, the search, the prompt, the endpoints and the two evaluation checks. They replace Ollama and the real database with fakes and temporary files, so they run anywhere, in about 2 seconds.
 
-The frontend has no automated tests yet. It is checked with `ng build` and by hand in the browser.
+The frontend has no automated tests yet. It is checked with `ng build`, which fails when the code does not compile, and by hand in the browser.
+
+On every pull request to `main`, GitHub Actions runs two jobs: `test-backend` runs the 24 tests, and `build-frontend` runs `ng build`.
 
 ## Project structure
 
@@ -234,7 +236,7 @@ Klaro/
 │           ├── components/  # sidebar, chat, question and reply bubbles, pdf-viewer, settings
 │           ├── services/    # backend-client (the only file that calls the API), theme-switcher
 │           └── models/      # the shapes of the data, in TypeScript
-└── .github/workflows/ci.yml # runs pytest on every pull request to main
+└── .github/workflows/ci.yml # runs pytest and ng build on every pull request to main
 ```
 
 ## Limitations

@@ -45,9 +45,9 @@ Built from scratch with FastAPI, SQLite, Ollama and Angular, and measured on a 1
 
 ## Why Klaro
 
-When you revise for an exam or do your homework, the answer you need is somewhere in your own course: a 60-page PDF from your teacher, not the internet. At work, it is the same with a clause in a contract or a rule in a policy document.
+When you revise for an exam or do your homework, the internet covers far more than your course requires, and that can confuse you. The answer you need is in your own course: the 60-page PDF from your teacher. At work, the document is often not on the internet at all: a contract, a policy document, a project report.
 
-Klaro lets you ask that PDF a question in plain words. It answers using only that document, and it shows the pages the answer comes from, so you can open them and check.
+Klaro lets you ask that PDF a question in plain words. It answers using only that document and lists the pages the answer comes from. The PDF stays open next to the chat, so you can check those pages right away.
 
 ## Features
 
@@ -60,7 +60,7 @@ Klaro lets you ask that PDF a question in plain words. It answers using only tha
 
 ## How it works
 
-Klaro is a Retrieval-Augmented Generation (RAG) app. Instead of asking the LLM what it remembers, it first **retrieves** the chunks of your PDF closest to your question, then lets the LLM **generate** an answer from those chunks only.
+Klaro is a Retrieval-Augmented Generation (RAG) app: it first **retrieves** the chunks of your PDF closest to your question, then lets the LLM **generate** an answer from those chunks only.
 
 ```mermaid
 flowchart LR
@@ -104,8 +104,9 @@ The two halves of Klaro are measured separately, so each FAIL points to one part
 
 **What reading every FAIL showed:**
 
-- **All 11 search FAILs are real misses:** none of the 5 returned chunks answers the question. 4 of them ask about page 21, which mixes several topics in one page.
-- **19 of the 20 cited-page FAILs have the right answer with a wrong cited page.** 6 of them cite a page that none of the 5 chunks came from; most of those numbers appear in the chunks as reference markers, like "[9]". Klaro's weak point is the page the LLM cites.
+- **All 11 search FAILs are real misses:** none of the 5 returned chunks answers the question, not even in other words.
+- **4 of the 11 failed questions have their expected phrase on page 21**, a page that mixes several topics. A guess, not proven: a chunk about many topics loses against a more general chunk that uses the same words as the question.
+- **19 of the 20 cited-page FAILs have the right answer with a wrong cited page.** 6 of the 20 cite a page that none of the 5 chunks came from; most of those numbers appear in the chunks as reference markers, like "[9]". Klaro's weak point is the page the LLM cites.
 - **The results repeat:** with the temperature at 0, a second full run gave the same 100 results.
 
 ### What these numbers do not say
@@ -123,7 +124,7 @@ The full method, the meaning of each score, why other scores (recall, MRR, preci
 
 | Decision | Why |
 |---|---|
-| Chunks never cross a page | Each chunk belongs to exactly one page, so the LLM can cite it. |
+| Chunks never cross a page | Simplicity: each chunk has exactly one page number, stored in one column and labelled `[Page N]`. A chunk across two pages would need two. The cost: a sentence that runs onto the next page is cut between two chunks. |
 | 200 words with a 40-word overlap | A sentence cut at the edge of a chunk is still whole in the next one: any phrase of up to 41 words sits whole inside a chunk. |
 | 5 chunks per question | llama3.2:3b has room for 4,096 tokens, for the prompt and the reply together. 5 full chunks take about 1,925, which leaves room for the instructions, the question and the reply. |
 | Chunks put back in course order | The LLM reads the chunks in the order the course explains them. |
@@ -131,7 +132,7 @@ The full method, the meaning of each score, why other scores (recall, MRR, preci
 | A fixed JSON reply format | Ollama only lets the LLM write `{"answer": ..., "pages": [...]}`, so the backend never has to search the text for page numbers. |
 | Temperature 0 | The same question gets the same reply, and evaluation runs can be compared. Ollama's default, 0.8, is made for chat, where variety sounds natural. |
 | No vector database | For one document, a NumPy dot product over its chunks is enough. The embeddings are stored in SQLite as float32 bytes, about 4 KB per chunk. |
-| Texts embedded 32 at a time | On Windows, one very large call to Ollama failed: the Ollama server opens its connections to the engine all at once, and Windows lets only 200 wait. |
+| Texts embedded 32 at a time | A 468-chunk PDF failed in one call on Windows: Ollama sends every text of a call to its engine at once, and Windows lets only 200 connections wait. 32 is a safe margin below 200, and the extra calls are cheap because Ollama runs on the same PC. |
 | PDFs saved as `<document id>.pdf` | Two PDFs can share a name, and a name can hold characters that are unsafe in a file path. |
 | The browser's own PDF viewer | Scrolling, zoom and search for free, with no PDF package. |
 | Themes as CSS variables named by role | `--color-background`, `--color-text`, `--color-brand`... A theme swaps their values without touching the components. |
@@ -173,7 +174,7 @@ python -m venv .venv
 
 On macOS or Linux, use `.venv/bin/python` instead of `.venv\Scripts\python.exe`.
 
-The API runs at `http://localhost:8000`, and its interactive page at `http://localhost:8000/docs`. On its first start, the backend creates `backend/data/` with the database and the folder of saved PDFs. Git ignores that folder, so your documents are never committed.
+The API runs at `http://localhost:8000`, and its interactive page at `http://localhost:8000/docs`. On its first start, the backend creates `backend/data/` with the database and the folder of saved PDFs.
 
 ### 2. The frontend
 
